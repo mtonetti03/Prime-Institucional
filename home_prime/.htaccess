@@ -1,0 +1,72 @@
+# ==============================================================================
+# PRIME MOTORSPORT PERFORMANCE — SEGURANÇA & HEADERS (HOSTINGER / APACHE)
+# ==============================================================================
+
+# 1. Desativar listagem de diretórios
+Options -Indexes
+
+# 2. Forçar HTTPS em todas as requisições
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redireciona HTTP -> HTTPS (compatível com proxy reverso / Cloudflare / Hostinger)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Bloqueia acesso a diretórios e arquivos ocultos (.git, .env, ._* do macOS)
+  # exceto /.well-known/ (usado por SSL/Let's Encrypt)
+  RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+
+  # Bloqueia pastas de rascunho/templates/metadados caso subam por engano
+  RewriteRule ^Templates(/|$) - [F,L]
+  RewriteRule "^SEM USO(/|$)" - [F,L]
+  RewriteRule ^assets/_wd3(/|$) - [F,L]
+</IfModule>
+
+# 3. Bloquear arquivos sensíveis, backups, rascunhos e source maps
+<FilesMatch "(?i)(\.(env|git|gitignore|htaccess|htpasswd|ini|log|sh|sql|dump|bak|old|orig|pem|key|crt|map|md|code-workspace)|^design-system-prime.*\.html$|^licenciados-v1\.html$|^\._.*)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 4. Headers de Segurança HTTP (OWASP)
+<IfModule mod_headers.c>
+  # Remove cabeçalho que expõe versão do servidor/PHP
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # HSTS — força HTTPS nos navegadores por 1 ano
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # Impede MIME-sniffing
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Anti-clickjacking (impede o site de ser embutido em iframes de terceiros)
+  Header always set X-Frame-Options "DENY"
+
+  # Controla o envio do cabeçalho Referer para domínios externos
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Desliga APIs do navegador não usadas pelo site
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
+  # Content-Security-Policy calibrada exatamente para os recursos do site:
+  # - Google Fonts (fonts.googleapis.com / fonts.gstatic.com)
+  # - Three.js 0.169.0 (cdn.jsdelivr.net/npm/three@0.169.0/)
+  # - YouTube No-Cookie (sobre.html) e Google Maps (contato.html)
+  # - Imagens externas Unsplash (veiculos.html) + data/blob (WebGL GLB)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/three@0.169.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; media-src 'self' blob:; connect-src 'self' data: blob: https://cdn.jsdelivr.net/npm/three@0.169.0/; frame-src https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# 5. MIME Types para modelo 3D (.glb) e fontes modernas
+<IfModule mod_mime.c>
+  AddType model/gltf-binary .glb
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+</IfModule>

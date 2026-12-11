@@ -1,0 +1,30 @@
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+serviceAccount*.json
+
+# Backups e bancos
+*.sql
+*.dump
+*.bak
+*.log
+
+# Dependências e builds
+node_modules/
+dist/
+build/
+
+# Sistema operacional e editor
+.DS_Store
+._*
+Thumbs.db
+*.code-workspace
+
+# Pastas internas (não vão para produção)
+Templates/
+SEM USO/

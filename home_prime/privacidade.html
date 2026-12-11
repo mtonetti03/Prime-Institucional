@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Política de Privacidade (LGPD) — Prime Motorsport Performance</title>
+<meta name="description" content="Transparência sobre privacidade, cookies e proteção de dados (LGPD) no site institucional da Prime Motorsport Performance em Pirassununga/SP.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Prime Motorsport Performance">
+<meta property="og:title" content="Política de Privacidade (LGPD) — Prime Motorsport Performance">
+<meta property="og:description" content="Transparência sobre privacidade, cookies e proteção de dados (LGPD) no site institucional da Prime Motorsport Performance.">
+<meta property="og:image" content="assets/img/oficina-foto.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,300&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+<script src="assets/vendor/lenis/lenis.min.js"></script>
+<style>
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: italic;
+    font-weight: 900;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-900-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-700.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-900.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: italic;
+    font-weight: 300;
+    font-display: swap;
+    src: url('assets/fonts/inter-300-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('assets/fonts/inter-variable.woff2') format('woff2');
+  }
+
+  :root {
+    --pm-bg-void: #080808;
+    --pm-bg-base: #101010;
+    --pm-bg-surface: #161616;
+    --pm-bg-elevated: #1e1e1e;
+
+    --pm-red: #c0272d;
+    --pm-red-dark: #9e2025;
+    --pm-red-pressed: #9e2025;
+    --pm-red-bright: #d9383e;
+    --pm-red-vibrant: #df353c;
+    --pm-red-soft: rgba(192, 39, 45, 0.14);
+    --pm-red-border: rgba(192, 39, 45, 0.30);
+    --pm-red-rim: rgba(192, 39, 45, 0.42);
+    --pm-red-border-strong: rgba(192, 39, 45, 0.62);
+    --pm-red-glow: rgba(192, 39, 45, 0.36);
+
+    --pm-white: #ffffff;
+    --pm-ink-light: #eeeeee;
+    --pm-ink-body: #a3a3a3;
+    --pm-ink-muted: #6e6e6e;
+
+    --pm-line: rgba(255, 255, 255, 0.08);
+    --pm-line-strong: rgba(255, 255, 255, 0.16);
+    --pm-line-card: #262626;
+    --pm-rim-subtle: rgba(255, 255, 255, 0.09);
+    --pm-rim-specular: rgba(255, 255, 255, 0.18);
+    --pm-rim-strong: rgba(255, 255, 255, 0.28);
+
+    --pm-ok: #22c55e;
+    --pm-gold: #f5b400;
+
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --container: 1220px;
+    --gutter: clamp(20px, 4.2vw, 48px);
+    --r-xs: 4px;
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 20px;
+    --r-pill: 999px;
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--pm-bg-void);
+    color: var(--pm-white);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background: var(--pm-bg-void);
+    color: var(--pm-white);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pm-red-vibrant);
+    outline-offset: 3px;
+  }
+
+  .pm-container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+  }
+
+  .pm-skip {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 200;
+    padding: 10px 18px;
+    background: var(--pm-red);
+    color: var(--pm-white);
+    font-weight: 700;
+    border-radius: var(--r-pill);
+    transition: top 160ms var(--ease-out);
+  }
+  .pm-skip:focus {
+    top: 16px;
+  }
+
+  /* ==================== FLOATING GLASS HEADER ==================== */
+  .pm-header {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(calc(100% - 28px), 1240px);
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 14px 9px 18px;
+    border-radius: var(--r-md);
+    background: rgba(10, 10, 10, 0.72);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid var(--pm-rim-subtle);
+    border-top-color: var(--pm-rim-specular);
+    box-shadow: 0 20px 50px -22px rgba(0, 0, 0, 0.85);
+    transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+  }
+
+  .pm-header.is-scrolled {
+    background: rgba(8, 8, 8, 0.90);
+    border-color: var(--pm-line-strong);
+  }
+
+  .pm-brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .pm-brand img {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .pm-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pm-nav a {
+    padding: 7px 12px;
+    border-radius: var(--r-pill);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 160ms ease, background-color 160ms ease;
+    white-space: nowrap;
+  }
+
+  .pm-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .pm-hamburger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--pm-rim-subtle);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+  .pm-hamburger svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ==================== APPLE PILL BUTTONS ==================== */
+  .pm-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: var(--r-pill);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    transition: transform 140ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 200ms ease;
+  }
+  .pm-btn:active {
+    transform: scale(0.97);
+  }
+  .pm-btn svg,
+  .pm-btn img {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .pm-btn--sm {
+    min-height: 38px;
+    padding: 0 17px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .pm-btn--sm svg,
+  .pm-btn--sm img {
+    width: 14px;
+    height: 14px;
+  }
+
+  .pm-btn--primary {
+    background: linear-gradient(180deg, #cf2c33 0%, var(--pm-red) 100%);
+    color: var(--pm-white);
+    border-color: var(--pm-red-rim);
+    border-top-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 12px 30px -12px var(--pm-red-glow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .pm-btn--outline-red {
+    background: transparent;
+    color: var(--pm-white);
+    border: 1.5px solid var(--pm-red);
+    box-shadow: none;
+  }
+
+  .pm-btn--glass {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--pm-rim-subtle);
+    border-top-color: var(--pm-rim-specular);
+    color: var(--pm-white);
+  }
+
+  /* ==================== MOBILE DRAWER ==================== */
+  .pm-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 160;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .pm-drawer.is-open {
+    pointer-events: auto;
+    visibility: visible;
+  }
+  .pm-drawer__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 240ms var(--ease-out);
+  }
+  .pm-drawer.is-open .pm-drawer__backdrop {
+    opacity: 1;
+  }
+  .pm-drawer__panel {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: min(320px, calc(100% - 24px));
+    background: rgba(14, 14, 14, 0.96);
+    border: 1px solid var(--pm-rim-subtle);
+    border-radius: var(--r-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transform: translateX(calc(100% + 24px));
+    transition: transform 320ms var(--ease-drawer);
+  }
+  .pm-drawer.is-open .pm-drawer__panel {
+    transform: translateX(0);
+  }
+  .pm-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--pm-line);
+  }
+  .pm-drawer__head img {
+    height: 24px;
+    width: auto;
+  }
+  .pm-drawer__close {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--pm-rim-subtle);
+    cursor: pointer;
+  }
+  .pm-drawer__close svg {
+    width: 16px;
+    height: 16px;
+  }
+  .pm-drawer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pm-drawer__links a {
+    padding: 12px 14px;
+    border-radius: var(--r-sm);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pm-ink-light);
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .pm-drawer__foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--pm-line);
+  }
+  .pm-drawer__foot .pm-btn {
+    width: 100%;
+  }
+
+  /* ==================== PRIVACY PAGE LAYOUT ==================== */
+  .pm-priv-hero {
+    position: relative;
+    padding: clamp(128px, 14vw, 156px) 0 clamp(44px, 5vw, 60px);
+    background:
+      radial-gradient(60% 70% at 15% 10%, rgba(192, 39, 45, 0.12), transparent 60%),
+      var(--pm-bg-void);
+    border-bottom: 1px solid var(--pm-line);
+  }
+
+  .pm-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pm-red-vibrant);
+    margin-bottom: 14px;
+  }
+
+  .pm-priv-title {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 0.94;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+  }
+
+  .pm-priv-accent {
+    color: var(--pm-red-vibrant);
+  }
+
+  .pm-priv-lead {
+    margin: 0;
+    max-width: 720px;
+    font-size: clamp(15px, 1.3vw, 17px);
+    color: var(--pm-ink-body);
+    line-height: 1.65;
+  }
+
+  .pm-priv-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 24px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pm-ink-muted);
+  }
+
+  .pm-priv-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--pm-line);
+    color: var(--pm-ink-light);
+  }
+
+  .pm-priv-body {
+    padding: clamp(44px, 6vw, 76px) 0 clamp(64px, 8vw, 96px);
+    background: var(--pm-bg-void);
+  }
+
+  .pm-priv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 920px;
+  }
+
+  .pm-priv-card {
+    background: var(--pm-bg-base);
+    border: 1px solid var(--pm-line);
+    border-radius: var(--r-md);
+    padding: clamp(22px, 3vw, 32px);
+  }
+
+  .pm-priv-card__head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .pm-priv-card__num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--pm-red-vibrant);
+  }
+
+  .pm-priv-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.015em;
+    color: var(--pm-white);
+  }
+
+  .pm-priv-card p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--pm-ink-body);
+    line-height: 1.7;
+  }
+
+  .pm-priv-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pm-priv-card strong {
+    color: var(--pm-ink-light);
+    font-weight: 600;
+  }
+
+  .pm-priv-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--pm-ink-body);
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .pm-priv-list li::marker {
+    color: var(--pm-red-vibrant);
+  }
+
+  .pm-priv-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ==================== RODAPÉ INSTITUCIONAL ==================== */
+  .pm-footer {
+    position: relative;
+    background:
+      radial-gradient(54% 72% at 50% 0%, rgba(192, 39, 45, 0.075), transparent 64%),
+      var(--pm-bg-void);
+    border-top: 1px solid var(--pm-line-strong);
+    padding: clamp(54px, 6.5vw, 84px) 0 32px;
+  }
+
+  .pm-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr) minmax(0, 0.95fr) minmax(0, 1.25fr);
+    gap: clamp(28px, 4vw, 48px);
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--pm-line);
+  }
+
+  .pm-footer__logo {
+    display: inline-block;
+    margin-bottom: 16px;
+    transition: opacity 160ms ease;
+  }
+  .pm-footer__logo img {
+    height: 30px;
+    width: auto;
+  }
+
+  .pm-footer__desc {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--pm-ink-body);
+    max-width: 320px;
+  }
+
+  .pm-footer__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--pm-line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--pm-ink-light);
+  }
+
+  .pm-footer__rating-star {
+    color: var(--pm-gold);
+    letter-spacing: 0.06em;
+  }
+
+  .pm-footer__col-title {
+    margin: 0 0 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+  }
+
+  .pm-footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .pm-footer__links a {
+    display: inline-block;
+    font-size: 13.5px;
+    color: var(--pm-ink-body);
+    transition: color 160ms ease, transform 180ms var(--ease-out);
+  }
+
+  .pm-footer__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--pm-white);
+    margin-bottom: 10px;
+  }
+
+  .pm-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pm-red);
+    box-shadow: 0 0 0 4px rgba(192, 39, 45, 0.25);
+    flex-shrink: 0;
+  }
+
+  .pm-footer__addr {
+    font-style: normal;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--pm-ink-body);
+    margin-bottom: 8px;
+  }
+  .pm-footer__addr strong {
+    display: block;
+    color: var(--pm-ink-light);
+    font-weight: 600;
+  }
+
+  .pm-footer__note {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--pm-ink-muted);
+  }
+
+  .pm-footer__office-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
+  .pm-link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pm-ink-light);
+    transition: color 160ms ease;
+  }
+  .pm-link-arrow svg {
+    width: 14px;
+    height: 14px;
+    color: var(--pm-red-vibrant);
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .pm-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding-top: 22px;
+  }
+
+  .pm-footer__copy {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--pm-ink-muted);
+  }
+
+  .pm-footer__bottom-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .pm-footer__scope {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--pm-ink-muted);
+  }
+
+  .pm-footer__legal {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--pm-ink-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pm-back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--pm-rim-subtle);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--pm-ink-light);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .pm-back-top svg {
+    width: 13px;
+    height: 13px;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pm-nav a:hover {
+      color: var(--pm-white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .pm-btn--primary:hover {
+      background: linear-gradient(180deg, #dc333a 0%, #c8282f 100%);
+      box-shadow: 0 16px 34px -10px var(--pm-red-glow);
+    }
+    .pm-btn--outline-red:hover {
+      background: var(--pm-white);
+      border-color: var(--pm-white);
+      color: var(--pm-red);
+    }
+    .pm-btn.pm-btn--outline-red:hover svg {
+      transform: none;
+    }
+    .pm-btn--glass:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--pm-rim-strong);
+    }
+    .pm-footer__logo:hover {
+      opacity: 0.86;
+    }
+    .pm-footer__links a:hover {
+      color: var(--pm-white);
+      transform: translateX(3px);
+    }
+    .pm-link-arrow:hover {
+      color: var(--pm-white);
+    }
+    .pm-link-arrow:hover svg {
+      transform: translateX(3px);
+    }
+    .pm-back-top:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--pm-rim-strong);
+      color: var(--pm-white);
+    }
+    .pm-back-top:hover svg {
+      transform: translateY(-2px);
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .pm-nav {
+      display: none;
+    }
+    .pm-hamburger {
+      display: inline-flex;
+    }
+    .pm-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .pm-header {
+      top: 10px;
+      width: calc(100% - 16px);
+      padding: 8px 12px 8px 14px;
+    }
+    .pm-brand img {
+      height: 24px;
+    }
+    .pm-header__consult {
+      display: none;
+    }
+    .pm-header__actions .pm-btn--sm {
+      padding: 0 14px;
+    }
+    .pm-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .pm-btn,
+    .pm-back-top,
+    .pm-footer__links a,
+    .pm-drawer__panel {
+      transition-duration: 140ms;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="pm-skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="pm-header" id="siteHeader">
+  <a href="index.html" class="pm-brand" aria-label="Prime Motorsport Performance — Página inicial">
+    <img src="assets/img/logo-prime-branco.png" alt="Prime Motorsport Performance">
+  </a>
+
+  <nav class="pm-nav" aria-label="Navegação principal">
+    <a href="index.html">Início</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="veiculos.html">Veículos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+
+  <div class="pm-header__actions">
+    <a href="https://wa.me/5519996991562?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20um%20consultor%20da%20Prime%20Motorsport."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="pm-btn pm-btn--outline-red pm-btn--sm pm-header__consult">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>Falar com consultor</span>
+    </a>
+
+    <a href="licenciado.html" class="pm-btn pm-btn--primary pm-btn--sm">
+      <span class="pm-header__cta-label">Seja um licenciado</span>
+    </a>
+
+    <button type="button" class="pm-hamburger" id="menuToggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileDrawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16"/>
+        <path d="M4 12h16"/>
+        <path d="M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="pm-drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="pm-drawer__backdrop" id="drawerBackdrop"></div>
+  <div class="pm-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+    <div class="pm-drawer__head">
+      <img src="assets/img/logo-prime-branco.png" alt="Prime Motorsport Performance">
+      <button type="button" class="pm-drawer__close" id="drawerClose" aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="pm-drawer__links" aria-label="Navegação mobile">
+      <a href="index.html">Início</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="veiculos.html">Veículos</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+      <a href="licenciado.html">Seja um licenciado</a>
+    </nav>
+
+    <div class="pm-drawer__foot">
+      <a href="https://wa.me/5519996991562?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20um%20consultor%20da%20Prime%20Motorsport."
+         target="_blank"
+         rel="noopener noreferrer"
+         class="pm-btn pm-btn--outline-red">
+        <span>Falar com consultor</span>
+      </a>
+      <a href="licenciado.html" class="pm-btn pm-btn--primary">
+        <span>Seja um licenciado</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<main id="conteudo">
+  <section class="pm-priv-hero" id="topo-privacidade" aria-labelledby="privHeading">
+    <div class="pm-container">
+      <span class="pm-kicker">TRANSPARÊNCIA &amp; LGPD (LEI Nº 13.709/2018)</span>
+      <h1 class="pm-priv-title" id="privHeading">
+        POLÍTICA DE <span class="pm-priv-accent">PRIVACIDADE.</span>
+      </h1>
+      <p class="pm-priv-lead">
+        A Prime Motorsport Performance respeita a sua privacidade. Este site institucional foi projetado com coleta mínima de dados: não mantemos cadastro de usuários, não salvamos informações de formulários em banco de dados e não vendemos dados a terceiros.
+      </p>
+      <div class="pm-priv-meta">
+        <span>Controlador: Prime Motorsport Performance</span>
+        <span>Sede: Pirassununga/SP</span>
+        <span>Atualizado em: 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pm-priv-body" aria-label="Detalhes da Política de Privacidade">
+    <div class="pm-container">
+      <div class="pm-priv-grid">
+        <article class="pm-priv-card">
+          <div class="pm-priv-card__head">
+            <span class="pm-priv-card__num">01</span>
+            <h2 class="pm-priv-card__title">Quem somos e sede</h2>
+          </div>
+          <p>
+            Este site institucional pertence à <strong>Prime Motorsport Performance</strong>, localizada na <strong>Av. Padre Antônio Vann Ess, 1704 — Rosário, Pirassununga/SP, CEP 13634-000, Brasil</strong>.
+          </p>
+          <p>
+            Oferecemos exclusivamente serviços técnicos presenciais de reprogramação eletrônica (Remap), diagnóstico eletrônico em dinamômetro 4×2, soluções eletrônicas e o programa de licenciamento PrimeProg.
+          </p>
+        </article>
+
+        <article class="pm-priv-card">
+          <div class="pm-priv-card__head">
+            <span class="pm-priv-card__num">02</span>
+            <h2 class="pm-priv-card__title">Como os formulários funcionam</h2>
+          </div>
+          <p>
+            Os campos disponíveis nas páginas <strong>Início</strong>, <strong>Veículos</strong>, <strong>Licenciado</strong> e <strong>Contato</strong> (como nome, cidade/UF e modelo do veículo) servem <strong>exclusivamente</strong> para montar uma mensagem organizada no seu próprio navegador e abrir uma conversa direta no WhatsApp oficial <strong>(19) 99699-1562</strong>.
+          </p>
+          <ul class="pm-priv-list">
+            <li><strong>Zero gravação oculta:</strong> nenhuma informação digitada nos campos é enviada para servidores próprios, planilhas ou bancos de dados deste site.</li>
+            <li><strong>Envio voluntário:</strong> os dados só são compartilhados conosco se você confirmar o envio da mensagem dentro do seu aplicativo do WhatsApp.</li>
+            <li><strong>Finalidade:</strong> atendimento técnico, consulta de compatibilidade de veículo, agendamento presencial na oficina ou atendimento comercial do PrimeProg.</li>
+          </ul>
+        </article>
+
+        <article class="pm-priv-card">
+          <div class="pm-priv-card__head">
+            <span class="pm-priv-card__num">03</span>
+            <h2 class="pm-priv-card__title">Serviços de terceiros e cookies</h2>
+          </div>
+          <p>
+            Este site <strong>não instala cookies próprios de rastreamento publicitário</strong> nem pixels de anúncios. Para exibir mapas, vídeos, fontes e a prévia 3D do equipamento, algumas páginas carregam recursos externos seguros que podem receber o endereço IP do seu dispositivo e aplicar suas próprias políticas de privacidade:
+          </p>
+          <ul class="pm-priv-list">
+            <li><strong>Google Maps</strong> (página Contato): exibe o mapa interativo da nossa sede em Pirassununga/SP.</li>
+            <li><strong>YouTube (modo privacidade aprimorada — youtube-nocookie.com)</strong> (página Sobre): carregado somente quando você clica para assistir a um vídeo.</li>
+            <li><strong>Google Fonts</strong> e <strong>jsDelivr (Three.js)</strong>: entrega de tipografia e renderização 3D do scanner PrimeProg.</li>
+            <li><strong>WhatsApp / Waze</strong>: acessados apenas quando você clica voluntariamente nos botões de contato ou rota.</li>
+          </ul>
+          <p>
+            Você pode gerenciar ou bloquear cookies de terceiros a qualquer momento nas configurações do seu navegador.
+          </p>
+        </article>
+
+        <article class="pm-priv-card">
+          <div class="pm-priv-card__head">
+            <span class="pm-priv-card__num">04</span>
+            <h2 class="pm-priv-card__title">Seus direitos conforme a LGPD</h2>
+          </div>
+          <p>
+            Caso você tenha entrado em contato conosco pelo WhatsApp ou realizado atendimento em nossa oficina, você pode solicitar a qualquer momento, nos termos do Art. 18 da Lei Geral de Proteção de Dados (Lei nº 13.709/2018):
+          </p>
+          <ul class="pm-priv-list">
+            <li>Confirmação da existência de tratamento e acesso aos seus dados cadastrais de atendimento;</li>
+            <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+            <li>Eliminação de dados tratados com base no seu consentimento, respeitadas obrigações legais e fiscais de guarda.</li>
+          </ul>
+        </article>
+
+        <article class="pm-priv-card">
+          <div class="pm-priv-card__head">
+            <span class="pm-priv-card__num">05</span>
+            <h2 class="pm-priv-card__title">Canal direto sobre privacidade</h2>
+          </div>
+          <p>
+            Para dúvidas sobre esta Política de Privacidade ou solicitações relacionadas aos seus dados pessoais, fale diretamente com a equipe da Prime Motorsport Performance pelo nosso canal oficial:
+          </p>
+          <div class="pm-priv-actions">
+            <a href="https://wa.me/5519996991562?text=Ol%C3%A1!%20Gostaria%20de%20falar%20sobre%20privacidade%20e%20prote%C3%A7%C3%A3o%20de%20dados%20(LGPD)%20da%20Prime%20Motorsport."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="pm-btn pm-btn--primary">
+              <img src="assets/icons/icon-whatsapp2.svg" alt="" aria-hidden="true">
+              <span>Falar no WhatsApp (19) 99699-1562</span>
+            </a>
+            <a href="contato.html" class="pm-btn pm-btn--glass">
+              <span>Voltar para Contato</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pm-footer" id="rodape">
+  <div class="pm-container">
+    <div class="pm-footer__grid">
+      <div class="pm-footer__brand">
+        <a href="index.html" class="pm-footer__logo" aria-label="Prime Motorsport Performance — Início">
+          <img src="assets/img/logo-prime-branco.png" alt="Prime Motorsport Performance">
+        </a>
+        <p class="pm-footer__desc">
+          Especialistas em reprogramação eletrônica de motor (Remap), diagnóstico eletrônico, soluções eletrônicas e programa de licenciamento PrimeProg — com dinamômetro 4×2 próprio em Pirassununga/SP.
+        </p>
+        <div class="pm-footer__rating" aria-label="Avaliação 5,0 estrelas no Google com 37 avaliações verificadas">
+          <span class="pm-footer__rating-star" aria-hidden="true">★★★★★</span>
+          <span>5,0 Google · 37 avaliações</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="pm-footer__col-title">Navegação</h3>
+        <ul class="pm-footer__links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="veiculos.html">Veículos</a></li>
+          <li><a href="sobre.html">Sobre a Prime</a></li>
+          <li><a href="licenciado.html">Licenciado Prime</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="pm-footer__col-title">Serviços</h3>
+        <ul class="pm-footer__links">
+          <li><a href="servicos.html#remap-motor">Remap de Motor (ECU)</a></li>
+          <li><a href="servicos.html#solucoes-eletronicas">Soluções Eletrônicas</a></li>
+          <li><a href="servicos.html#diagnostico-dyno">Diagnóstico &amp; Dinamômetro 4x2</a></li>
+          <li><a href="servicos.html#recursos-extras">Recursos Extras via Software</a></li>
+        </ul>
+      </div>
+
+      <div class="pm-footer__office">
+        <h3 class="pm-footer__col-title">Oficina &amp; Localização</h3>
+        <span class="pm-footer__status">
+          <span class="pm-pulse-dot" aria-hidden="true"></span>
+          PIRASSUNUNGA/SP · SEDE PRÓPRIA
+        </span>
+        <address class="pm-footer__addr">
+          <strong>Av. Padre Antônio Vann Ess, 1704 — Rosário</strong>
+          Pirassununga — SP · CEP 13634-000, Brasil
+        </address>
+        <p class="pm-footer__note">Atendimento presencial mediante agendamento</p>
+        <div class="pm-footer__office-actions">
+          <a href="https://www.google.com/maps/search/?api=1&query=Av.+Padre+Ant%C3%B4nio+Vann+Ess,+1704+-+Ros%C3%A1rio,+Pirassununga+-+SP,+13634-000"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="pm-link-arrow">
+            <span>Google Maps</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m13 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/5519996991562?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20Prime%20Motorsport%20em%20Pirassununga."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="pm-btn pm-btn--primary pm-btn--sm">
+            <img src="assets/icons/icon-whatsapp2.svg" alt="" aria-hidden="true">
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pm-footer__bottom">
+      <p class="pm-footer__copy">© 2026 Prime Motorsport Performance. Todos os direitos reservados.</p>
+      <div class="pm-footer__bottom-right">
+        <a href="privacidade.html" class="pm-footer__legal" aria-current="page">Política de Privacidade</a>
+        <span class="pm-footer__scope">100% Calibração Eletrônica · Sede Pirassununga/SP</span>
+        <a href="#topo-privacidade" class="pm-back-top" aria-label="Voltar ao topo da página">
+          <span>Topo</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5"/>
+            <path d="m5 12 7-7 7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (typeof Lenis !== 'undefined' && !reduceMotion) {
+    new Lenis({
+      autoRaf: true,
+      autoToggle: true,
+      anchors: true,
+      allowNestedScroll: true,
+      naiveDimensions: true,
+      stopInertiaOnNavigate: true
+    });
+  }
+
+  var header = document.getElementById('siteHeader');
+  function onScroll() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var menuToggle = document.getElementById('menuToggle');
+  var drawer = document.getElementById('mobileDrawer');
+  var drawerClose = document.getElementById('drawerClose');
+  var drawerBackdrop = document.getElementById('drawerBackdrop');
+  var drawerLinks = drawer ? Array.prototype.slice.call(drawer.querySelectorAll('a')) : [];
+
+  function setDrawer(open) {
+    if (!drawer) return;
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    if (menuToggle) menuToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  if (menuToggle) menuToggle.addEventListener('click', function () { setDrawer(!drawer.classList.contains('is-open')); });
+  if (drawerClose) drawerClose.addEventListener('click', function () { setDrawer(false); });
+  if (drawerBackdrop) drawerBackdrop.addEventListener('click', function () { setDrawer(false); });
+  drawerLinks.forEach(function (l) { l.addEventListener('click', function () { setDrawer(false); }); });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) setDrawer(false);
+  });
+})();
+</script>
+</body>
+</html>

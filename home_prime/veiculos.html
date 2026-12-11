@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Veículos Atendidos — Picapes, Carros, Linha Pesada e Agrícola | Prime Motorsport Performance</title>
+<meta name="description" content="Remap sob medida para mais de 50 marcas em Pirassununga/SP: Picapes Diesel, Carros e SUVs, Linha Pesada (caminhões e utilitários) e Linha Agrícola (tratores e colheitadeiras).">
+<meta name="theme-color" content="#080808">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Prime Motorsport Performance">
+<meta property="og:title" content="Veículos Atendidos — Picapes, Carros, Linha Pesada e Agrícola | Prime Motorsport">
+<meta property="og:description" content="Remap sob medida para mais de 50 marcas: Picapes Diesel, Carros, SUVs, Linha Pesada e Linha Agrícola em Pirassununga/SP.">
+<meta property="og:image" content="assets/img/veh-picapes-ram.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,900;1,700;1,900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,300&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+<script src="assets/vendor/lenis/lenis.min.js"></script>
+<style>
+  /* =========================================================================
+     LOCAL OFFLINE FONT FALLBACKS (home_prime/assets)
+     ========================================================================= */
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: italic;
+    font-weight: 900;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-900-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-700.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url('assets/fonts/barlow-condensed-900.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: italic;
+    font-weight: 300;
+    font-display: swap;
+    src: url('assets/fonts/inter-300-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('assets/fonts/inter-variable.woff2') format('woff2');
+  }
+
+  /* =========================================================================
+     PRIME MOTORSPORT PERFORMANCE — VEÍCULOS (DESIGN SYSTEM v1 + APPLE v3)
+     Direction        : Editorial Interactive Garage Showroom (Photo-Led Hero)
+     Palette          : #080808 / #101010 / #161616 / #C0272D
+     Buttons          : Apple Liquid Pill & Frosted Glass (999px, Inter 600)
+     Scroll Engine    : Universal Bidirectional Fade + Blur on every section
+     ========================================================================= */
+  :root {
+    --pm-bg-void: #080808;
+    --pm-bg-base: #101010;
+    --pm-bg-surface: #161616;
+    --pm-bg-elevated: #1e1e1e;
+
+    --pm-red: #c0272d;
+    --pm-red-dark: #9e2025;
+    --pm-red-pressed: #9e2025;
+    --pm-red-bright: #d9383e;
+    --pm-red-vibrant: #df353c;
+    --pm-red-soft: rgba(192, 39, 45, 0.14);
+    --pm-red-border: rgba(192, 39, 45, 0.30);
+    --pm-red-rim: rgba(192, 39, 45, 0.42);
+    --pm-red-border-strong: rgba(192, 39, 45, 0.62);
+    --pm-red-glow: rgba(192, 39, 45, 0.36);
+
+    --pm-white: #ffffff;
+    --pm-ink-light: #eeeeee;
+    --pm-ink-body: #a3a3a3;
+    --pm-ink-muted: #6e6e6e;
+
+    --pm-line: rgba(255, 255, 255, 0.08);
+    --pm-line-strong: rgba(255, 255, 255, 0.16);
+    --pm-line-card: #262626;
+
+    /* Apple v3 Specular Light-Catching Rims */
+    --pm-rim-subtle: rgba(255, 255, 255, 0.09);
+    --pm-rim-specular: rgba(255, 255, 255, 0.18);
+    --pm-rim-strong: rgba(255, 255, 255, 0.28);
+
+    --pm-ok: #22c55e;
+    --pm-gold: #f5b400;
+
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --container: 1220px;
+    --gutter: clamp(20px, 4.2vw, 48px);
+    --r-xs: 4px;
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 20px;
+    --r-pill: 999px;
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --t-press: 140ms;
+    --t-ui: 200ms;
+    --t-morph: 260ms;
+    --t-modal-in: 280ms;
+    --t-modal-out: 180ms;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--pm-bg-void);
+    color: var(--pm-white);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    scroll-behavior: smooth;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  button { font-family: inherit; }
+
+  ::selection {
+    background: var(--pm-red);
+    color: var(--pm-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pm-white);
+    outline-offset: 2px;
+  }
+
+  .pm-container {
+    width: min(var(--container), calc(100% - var(--gutter) * 2));
+    margin-inline: auto;
+  }
+
+  .pm-red { color: var(--pm-red); }
+  .pm-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ==================== SHARED SECTION PRIMITIVES ==================== */
+  .pm-section {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(68px, 7.5vw, 108px);
+    scroll-margin-top: 88px;
+  }
+  .pm-section--void { background: var(--pm-bg-void); }
+  .pm-section--base { background: var(--pm-bg-base); }
+
+  .pm-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pm-red);
+    padding-left: 12px;
+    border-left: 2px solid var(--pm-red);
+    margin: 0 0 14px;
+  }
+
+  .pm-display-lg {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(34px, 4.3vw, 54px);
+    line-height: 1.0;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+    margin: 0;
+  }
+
+  .pm-lead {
+    font-size: clamp(15px, 1.3vw, 17px);
+    line-height: 1.6;
+    color: var(--pm-ink-body);
+    margin: 0;
+  }
+
+  .pm-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 36px;
+    margin-bottom: clamp(34px, 4.2vw, 52px);
+  }
+  .pm-section-head__copy { max-width: 640px; }
+  .pm-section-head__aside { max-width: 420px; }
+
+  /* ==================== AMBIENT CURSOR GLOW ==================== */
+  .pm-cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 440px;
+    height: 440px;
+    margin-left: -220px;
+    margin-top: -220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(192, 39, 45, 0.11), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out);
+    will-change: transform;
+  }
+  .pm-cursor-glow.is-visible { opacity: 1; }
+
+  /* ==================== FLOATING GLASS HEADER ==================== */
+  .pm-header {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(calc(100% - 28px), var(--container));
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 14px 10px 20px;
+    background: rgba(14, 14, 14, 0.68);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--pm-line-strong);
+    border-top-color: var(--pm-rim-specular);
+    border-radius: var(--r-md);
+    transition: background-color var(--t-ui) ease, border-color var(--t-ui) ease, box-shadow var(--t-ui) ease;
+  }
+  .pm-header.is-scrolled {
+    background: rgba(8, 8, 8, 0.90);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 22px 52px -18px rgba(0, 0, 0, 0.9);
+  }
+
+  .pm-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    transition: opacity var(--t-ui) ease;
+  }
+  .pm-brand img {
+    height: 28px;
+    width: auto;
+  }
+
+  .pm-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .pm-nav__link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pm-ink-body);
+    padding: 8px 11px;
+    border-radius: var(--r-pill);
+    white-space: nowrap;
+    transition: color var(--t-ui) ease, background-color var(--t-ui) ease;
+  }
+  .pm-nav__link.is-active {
+    color: var(--pm-white);
+    background: var(--pm-red-soft);
+    box-shadow: inset 0 0 0 1px var(--pm-red-border);
+  }
+
+  .pm-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .pm-header__cta-label {
+    font-style: normal;
+  }
+
+  .pm-hamburger {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--pm-rim-subtle);
+    border-top-color: var(--pm-rim-specular);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-radius: var(--r-pill);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 100ms ease-out, background-color 150ms ease, border-color 150ms ease;
+  }
+  .pm-hamburger:active { transform: scale(0.95); }
+  .pm-hamburger span {
+    width: 18px;
+    height: 2px;
+    background: var(--pm-white);
+    transition: transform var(--t-ui) var(--ease-out), opacity var(--t-ui) ease;
+  }
+  .pm-hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .pm-hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .pm-hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ==================== MOBILE DRAWER (iOS CURVE 0.32, 0.72, 0, 1) ==================== */
+  .pm-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .pm-drawer.is-open {
+    pointer-events: auto;
+    visibility: visible;
+  }
+  .pm-drawer__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 8, 8, 0.78);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity var(--t-modal-out) ease;
+  }
+  .pm-drawer.is-open .pm-drawer__backdrop {
+    opacity: 1;
+    transition: opacity var(--t-modal-in) var(--ease-out);
+  }
+  .pm-drawer__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(330px, 86vw);
+    background: var(--pm-bg-base);
+    border-left: 1px solid var(--pm-line-strong);
+    padding: 28px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    transform: translateX(100%);
+    transition: transform var(--t-modal-out) var(--ease-drawer);
+  }
+  .pm-drawer.is-open .pm-drawer__panel {
+    transform: translateX(0);
+    transition: transform var(--t-modal-in) var(--ease-drawer);
+  }
+  .pm-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--pm-line);
+  }
+  .pm-drawer__head img { height: 24px; width: auto; }
+  .pm-drawer__close {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--pm-rim-subtle);
+    border-top-color: var(--pm-rim-specular);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--pm-ink-light);
+    font-size: 15px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 100ms ease-out, background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  .pm-drawer__close:active { transform: scale(0.94); }
+  .pm-drawer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .pm-drawer__link {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--pm-line);
+    color: var(--pm-ink-light);
+    transition: color var(--t-ui) ease, transform var(--t-ui) var(--ease-out);
+  }
+  .pm-drawer__link.is-active {
+    color: var(--pm-red);
+  }
+  .pm-drawer__foot {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pm-drawer__addr {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--pm-ink-muted);
+    margin: 0;
+  }
+
+  /* ==================== BUTTON SYSTEM (APPLE DESIGN SYSTEM v3 · LIQUID PILL & GLASS) ==================== */
+  .pm-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 24px;
+    border: 1px solid transparent;
+    border-radius: var(--r-pill);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 100ms ease-out,
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 180ms ease;
+  }
+  .pm-btn:active {
+    transform: scale(0.97);
+  }
+  .pm-btn svg,
+  .pm-btn img {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .pm-btn--primary {
+    background: var(--pm-red);
+    color: var(--pm-white);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 28px -12px var(--pm-red-glow);
+  }
+  .pm-btn--primary:active {
+    background: var(--pm-red-pressed);
+  }
+
+  .pm-btn--glass {
+    background: rgba(14, 14, 14, 0.56);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-color: var(--pm-rim-subtle);
+    border-top-color: var(--pm-rim-specular);
+    color: var(--pm-white);
+  }
+  .pm-btn--glass:active {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .pm-btn--glass svg {
+    color: var(--pm-red-vibrant);
+  }
+
+  .pm-btn--outline-red {
+    background: transparent;
+    color: var(--pm-white);
+    border: 1.5px solid var(--pm-red);
+  }
+  .pm-btn--outline-red:active {
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--pm-red);
+    border-color: var(--pm-white);
+  }
+
+  .pm-link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid var(--pm-rim-subtle);
+    border-top-color: var(--pm-rim-specular);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--pm-white);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 100ms ease-out;
+  }
+  .pm-link-arrow:active {
+    transform: scale(0.97);
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .pm-link-arrow svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: var(--pm-red-vibrant);
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .pm-btn--sm {
+    min-height: 36px;
+    height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    gap: 7px;
+  }
+  .pm-btn--sm svg,
+  .pm-btn--sm img {
+    width: 15px;
+    height: 15px;
+  }
+
+  .pm-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pm-red);
+    box-shadow: 0 0 0 4px rgba(192, 39, 45, 0.24);
+    animation: pm-pulse 2.2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pm-pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(192, 39, 45, 0.26); }
+    50% { box-shadow: 0 0 0 8px rgba(192, 39, 45, 0.04); }
+  }
+
+  /* ==================== DOBRA 01 — GARAGEM SHOWROOM EDITORIAL (#topo-veiculos) ==================== */
+  .pm-veh-hero {
+    position: relative;
+    z-index: 1;
+    padding: 108px 0 44px;
+    background:
+      radial-gradient(58% 48% at 50% 0%, rgba(192, 39, 45, 0.13), transparent 64%),
+      linear-gradient(180deg, #0b0b0b 0%, var(--pm-bg-void) 100%);
+    border-bottom: 1px solid var(--pm-line);
+    overflow: hidden;
+  }
+
+  /* Top Editorial Header */
+  .pm-veh-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 36px;
+    margin-bottom: 24px;
+  }
+
+  .pm-crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pm-ink-muted);
+  }
+  .pm-crumb a {
+    color: var(--pm-ink-body);
+    transition: color var(--t-ui) ease;
+  }
+  .pm-crumb__sep { color: var(--pm-red); }
+  .pm-crumb__cur { color: var(--pm-white); }
+
+  .pm-veh-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(40px, 5vw, 66px);
+    line-height: 0.92;
+    letter-spacing: 0.012em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+    margin: 0;
+  }
+  .pm-veh-sub {
+    max-width: 400px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.58;
+    color: var(--pm-ink-body);
+  }
+  .pm-veh-sub strong {
+    color: var(--pm-ink-light);
+    font-weight: 600;
+  }
+
+  /* ==================== CINEMATIC FULL-WIDTH PHOTOGRAPHIC SHOWROOM STAGE ==================== */
+  .pm-showroom {
+    position: relative;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    min-height: clamp(430px, 54vh, 520px);
+    background: #0c0c0c;
+    border: 1px solid var(--pm-line-strong);
+    border-top-color: var(--pm-rim-specular);
+    box-shadow: 0 38px 88px -40px rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* 4 Cross-Fading Full-Bleed Photographic Layers */
+  .pm-showroom__layers {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .pm-showroom__photo {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.06);
+    filter: blur(6px);
+    transition:
+      opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 820ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform, filter;
+  }
+  .pm-showroom__photo.is-active {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  .pm-showroom__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 52%;
+  }
+  .pm-showroom__photo[data-cat="picapes"] img { object-position: center 48%; }
+  .pm-showroom__photo[data-cat="carros"] img { object-position: 62% 52%; }
+  .pm-showroom__photo[data-cat="pesada"] img { object-position: center 58%; }
+  .pm-showroom__photo[data-cat="agricola"] img { object-position: center 54%; }
+
+  /* Editorial Multi-Layer Scrim (keeps vibrant vehicle photo crisp while locking text legibility) */
+  .pm-showroom__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(96deg, rgba(8, 8, 8, 0.94) 0%, rgba(8, 8, 8, 0.78) 42%, rgba(8, 8, 8, 0.34) 72%, rgba(8, 8, 8, 0.44) 100%),
+      linear-gradient(180deg, rgba(8, 8, 8, 0.54) 0%, rgba(8, 8, 8, 0.08) 32%, rgba(8, 8, 8, 0.36) 72%, rgba(8, 8, 8, 0.88) 100%),
+      radial-gradient(60% 72% at 14% 28%, rgba(192, 39, 45, 0.22), transparent 64%);
+    pointer-events: none;
+  }
+
+  /* Subtle HUD Corner Brackets on Stage */
+  .pm-showroom::before,
+  .pm-showroom::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--pm-red);
+    border-style: solid;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .pm-showroom::before {
+    top: 14px;
+    left: 14px;
+    border-width: 2px 0 0 2px;
+  }
+  .pm-showroom::after {
+    top: 14px;
+    right: 14px;
+    border-width: 2px 2px 0 0;
+  }
+
+  /* Top HUD Row inside Stage */
+  .pm-showroom__top {
+    position: relative;
+    z-index: 2;
+    padding: 24px 30px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pm-showroom__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 13px;
+    border-radius: var(--r-pill);
+    background: rgba(8, 8, 8, 0.64);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top-color: var(--pm-rim-specular);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+  }
+  .pm-showroom__nav-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pm-showroom__counter {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--pm-ink-light);
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    background: rgba(8, 8, 8, 0.58);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-variant-numeric: tabular-nums;
+  }
+  .pm-showroom__step-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-pill);
+    background: rgba(8, 8, 8, 0.58);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--pm-rim-subtle);
+    border-top-color: var(--pm-rim-specular);
+    color: var(--pm-white);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease-out;
+  }
+  .pm-showroom__step-btn:active { transform: scale(0.94); }
+  .pm-showroom__step-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Main Stage Editorial Content Grid */
+  .pm-showroom__body {
+    position: relative;
+    z-index: 2;
+    padding: 26px 30px 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 24px 36px;
+    align-items: end;
+    transition: opacity 220ms ease, transform 280ms var(--ease-out);
+  }
+  .pm-showroom__body.is-swapping {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+
+  .pm-showroom__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pm-showroom__cat-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(38px, 4.8vw, 64px);
+    line-height: 0.92;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+    margin: 0 0 12px;
+  }
+  .pm-showroom__desc {
+    margin: 0 0 20px;
+    font-size: clamp(14.5px, 1.25vw, 16px);
+    line-height: 1.58;
+    color: #d4d4d4;
+    max-width: 530px;
+  }
+
+  /* Glass Telemetry Pair */
+  .pm-showroom__metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .pm-metric-pill {
+    padding: 10px 15px;
+    border-radius: var(--r-sm);
+    background: rgba(8, 8, 8, 0.66);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top-color: var(--pm-rim-specular);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pm-metric-pill--accent {
+    border-color: var(--pm-red-border-strong);
+    background: linear-gradient(135deg, rgba(192, 39, 45, 0.28), rgba(8, 8, 8, 0.72));
+  }
+  .pm-metric-pill__label {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--pm-ink-body);
+  }
+  .pm-metric-pill__val {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+  }
+  .pm-metric-pill--accent .pm-metric-pill__val {
+    color: var(--pm-white);
+  }
+
+  .pm-showroom__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+  }
+
+  /* Right Frosted Models Panel inside Stage */
+  .pm-models-glass {
+    padding: 18px 20px;
+    border-radius: var(--r-md);
+    background: rgba(8, 8, 8, 0.64);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top-color: var(--pm-rim-specular);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pm-models-glass__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--pm-ink-body);
+  }
+  .pm-models-glass__scope {
+    color: var(--pm-red-vibrant);
+  }
+  .pm-models-glass__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .pm-model-chip {
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--pm-white);
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease-out;
+  }
+  .pm-model-chip:active { transform: scale(0.96); }
+  .pm-models-glass__note {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pm-ink-muted);
+  }
+
+  /* ==================== 4-CARD PHOTOGRAPHIC CATEGORY DOCK ==================== */
+  .pm-dock {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pm-dock-card {
+    position: relative;
+    height: 112px;
+    padding: 14px 16px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--pm-line-strong);
+    border-top: 2px solid transparent;
+    background: #101010;
+    overflow: hidden;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition:
+      border-color 220ms ease,
+      transform 180ms var(--ease-out),
+      box-shadow 240ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pm-dock-card:active {
+    transform: scale(0.985);
+  }
+  .pm-dock-card.is-active {
+    border-color: var(--pm-red-border-strong);
+    border-top-color: var(--pm-red);
+    box-shadow: 0 18px 40px -22px var(--pm-red-glow);
+  }
+
+  .pm-dock-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.36;
+    filter: saturate(0.75) contrast(1.08);
+    transform: scale(1.04);
+    transition: opacity 320ms ease, filter 320ms ease, transform 480ms var(--ease-out);
+    pointer-events: none;
+  }
+  .pm-dock-card.is-active .pm-dock-card__img {
+    opacity: 0.62;
+    filter: saturate(1.05) contrast(1.1);
+    transform: scale(1.0);
+  }
+  .pm-dock-card__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8, 8, 8, 0.56) 0%, rgba(8, 8, 8, 0.28) 42%, rgba(8, 8, 8, 0.92) 100%),
+      linear-gradient(90deg, rgba(8, 8, 8, 0.55) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .pm-dock-card.is-active .pm-dock-card__scrim {
+    background:
+      linear-gradient(180deg, rgba(192, 39, 45, 0.24) 0%, rgba(8, 8, 8, 0.20) 42%, rgba(8, 8, 8, 0.90) 100%);
+  }
+
+  .pm-dock-card__top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pm-dock-card__num {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--pm-ink-body);
+    transition: color 180ms ease;
+  }
+  .pm-dock-card.is-active .pm-dock-card__num {
+    color: var(--pm-red-vibrant);
+  }
+  .pm-dock-card__stat {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: var(--r-xs);
+    background: rgba(8, 8, 8, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--pm-ink-light);
+    white-space: nowrap;
+  }
+  .pm-dock-card.is-active .pm-dock-card__stat {
+    background: var(--pm-red);
+    border-color: var(--pm-red-bright);
+    color: var(--pm-white);
+  }
+
+  .pm-dock-card__foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pm-dock-card__name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.02;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+  }
+  .pm-dock-card__sub {
+    font-size: 11.5px;
+    color: #c6c6c6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ==================== DOBRA 02 — NA PRÁTICA: ANTES × DEPOIS NO USO REAL (BENTO FOTOGRÁFICO 2×2) ==================== */
+  .pm-scenarios-sec {
+    background:
+      radial-gradient(56% 52% at 88% 12%, rgba(192, 39, 45, 0.085), transparent 62%),
+      radial-gradient(50% 52% at 10% 78%, rgba(192, 39, 45, 0.07), transparent 62%),
+      var(--pm-bg-base);
+    border-bottom: 1px solid var(--pm-line);
+    overflow: hidden;
+  }
+
+  .pm-scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 2.4vw, 26px);
+  }
+
+  .pm-scenario-card {
+    scroll-margin-top: 96px;
+    border-radius: var(--r-lg);
+    background: linear-gradient(180deg, rgba(22, 22, 22, 0.94) 0%, rgba(11, 11, 11, 0.98) 100%);
+    border: 1px solid var(--pm-line-strong);
+    border-top-color: var(--pm-rim-specular);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 28px 64px -38px rgba(0, 0, 0, 0.94);
+    transition: border-color var(--t-ui) ease, box-shadow var(--t-ui) ease, transform var(--t-ui) var(--ease-out);
+  }
+
+  /* Cinematic Photo Banner Header per Scenario */
+  .pm-scenario-card__media {
+    position: relative;
+    height: 256px;
+    overflow: hidden;
+    background: #080808;
+    border-bottom: 1px solid var(--pm-line);
+  }
+  .pm-scenario-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 52%;
+    filter: contrast(1.05) saturate(1.02);
+    transform: scale(1.02);
+    transition: transform 680ms var(--ease-out), filter 380ms ease;
+  }
+  .pm-scenario-card__img--c1 { object-position: center 54%; }
+  .pm-scenario-card__img--c2 { object-position: 60% 56%; }
+  .pm-scenario-card__img--c3 { object-position: 70% 62%; }
+  .pm-scenario-card__img--c4 { object-position: 56% 48%; }
+  .pm-scenario-card__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8, 8, 8, 0.36) 0%, rgba(8, 8, 8, 0.06) 36%, rgba(8, 8, 8, 0.42) 70%, rgba(11, 11, 11, 0.94) 100%);
+    pointer-events: none;
+  }
+  .pm-scenario-card__media-top {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    right: 18px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pm-scenario-card__code {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: var(--r-pill);
+    background: rgba(8, 8, 8, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--pm-white);
+  }
+  .pm-scenario-card__tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: var(--r-xs);
+    background: var(--pm-red);
+    color: var(--pm-white);
+    white-space: nowrap;
+  }
+
+  .pm-scenario-card__title-wrap {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 14px;
+    z-index: 2;
+  }
+  .pm-scenario-card__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(26px, 2.5vw, 34px);
+    line-height: 0.96;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+    margin: 0;
+  }
+
+  /* Before x After Comparison Body */
+  .pm-scenario-card__body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-grow: 1;
+  }
+
+  .pm-ba-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    flex-grow: 1;
+  }
+  .pm-ba-box {
+    padding: 14px 14px 15px;
+    border-radius: var(--r-sm);
+    background: rgba(8, 8, 8, 0.80);
+    border: 1px solid var(--pm-line);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .pm-ba-box--after {
+    background: linear-gradient(180deg, rgba(192, 39, 45, 0.14) 0%, rgba(8, 8, 8, 0.88) 72%);
+    border-color: var(--pm-red-border);
+  }
+  .pm-ba-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--pm-ink-muted);
+  }
+  .pm-ba-label i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pm-ink-muted);
+    flex-shrink: 0;
+  }
+  .pm-ba-box--after .pm-ba-label {
+    color: var(--pm-red-vibrant);
+  }
+  .pm-ba-box--after .pm-ba-label i {
+    background: var(--pm-red-vibrant);
+    box-shadow: 0 0 0 3px rgba(192, 39, 45, 0.25);
+  }
+  .pm-ba-box p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.54;
+    color: var(--pm-ink-body);
+  }
+  .pm-ba-box--after p {
+    color: var(--pm-ink-light);
+  }
+
+  .pm-scenario-card__foot {
+    padding-top: 14px;
+    border-top: 1px solid var(--pm-line);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pm-scenario-card__apply {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pm-ink-body);
+  }
+  .pm-scenario-card__apply i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pm-red);
+    flex-shrink: 0;
+  }
+
+  /* ==================== DOBRA 03 — DIRETÓRIO INTERATIVO DE +50 MARCAS (#marcas) ==================== */
+  .pm-brands-sec {
+    background:
+      radial-gradient(54% 72% at 90% 10%, rgba(192, 39, 45, 0.095), transparent 64%),
+      var(--pm-bg-void);
+    border-bottom: 1px solid var(--pm-line);
+    overflow: hidden;
+  }
+
+  .pm-brands-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 20px;
+    margin-bottom: 26px;
+    padding: 12px 14px;
+    border-radius: var(--r-md);
+    background: rgba(18, 18, 18, 0.88);
+    border: 1px solid var(--pm-line-strong);
+  }
+
+  .pm-brand-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pm-brand-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 15px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--pm-rim-subtle);
+    border-top-color: var(--pm-rim-specular);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pm-ink-body);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 100ms ease-out;
+  }
+  .pm-brand-tab:active { transform: scale(0.96); }
+  .pm-brand-tab__count {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--pm-ink-light);
+    font-variant-numeric: tabular-nums;
+  }
+  .pm-brand-tab.is-active {
+    background: var(--pm-red);
+    border-color: var(--pm-red-bright);
+    color: var(--pm-white);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 22px -10px var(--pm-red-glow);
+  }
+  .pm-brand-tab.is-active .pm-brand-tab__count {
+    background: rgba(8, 8, 8, 0.28);
+    color: var(--pm-white);
+  }
+
+  .pm-brand-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 230px;
+    flex: 0 1 280px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: var(--r-pill);
+    background: rgba(8, 8, 8, 0.86);
+    border: 1px solid var(--pm-line-strong);
+    transition: border-color var(--t-ui) ease, box-shadow var(--t-ui) ease;
+  }
+  .pm-brand-search:focus-within {
+    border-color: var(--pm-red);
+    box-shadow: 0 0 0 3px var(--pm-red-soft);
+  }
+  .pm-brand-search svg {
+    width: 15px;
+    height: 15px;
+    color: var(--pm-ink-muted);
+    flex-shrink: 0;
+  }
+  .pm-brand-search input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    color: var(--pm-white);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    outline: none;
+  }
+  .pm-brand-search input::placeholder {
+    color: var(--pm-ink-muted);
+  }
+
+  .pm-brands-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pm-brand-tile {
+    position: relative;
+    padding: 15px 15px 14px;
+    border-radius: var(--r-sm);
+    background: linear-gradient(180deg, rgba(22, 22, 22, 0.90) 0%, rgba(13, 13, 13, 0.96) 100%);
+    border: 1px solid var(--pm-line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 82px;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      transform 180ms var(--ease-out),
+      box-shadow 200ms ease;
+  }
+  .pm-brand-tile:active {
+    transform: scale(0.98);
+  }
+  .pm-brand-tile.is-hidden {
+    display: none;
+  }
+  .pm-brand-tile__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .pm-brand-tile__cat {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pm-ink-muted);
+    transition: color 180ms ease;
+  }
+  .pm-brand-tile__arrow {
+    width: 13px;
+    height: 13px;
+    color: var(--pm-ink-muted);
+    opacity: 0.55;
+    transition: color 180ms ease, opacity 180ms ease, transform 180ms var(--ease-out);
+    flex-shrink: 0;
+  }
+  .pm-brand-tile__name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--pm-ink-light);
+    transition: color 180ms ease;
+  }
+
+  .pm-brands-empty {
+    display: none;
+    padding: 28px 24px;
+    border-radius: var(--r-md);
+    background: rgba(18, 18, 18, 0.90);
+    border: 1px solid var(--pm-red-border);
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .pm-brands-empty.is-visible {
+    display: flex;
+  }
+  .pm-brands-empty p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--pm-ink-body);
+    max-width: 520px;
+  }
+  .pm-brands-empty strong {
+    color: var(--pm-white);
+  }
+
+  .pm-brands-foot {
+    margin-top: 24px;
+    padding: 20px 24px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--pm-line-strong);
+    background: linear-gradient(96deg, rgba(22, 22, 22, 0.96) 0%, rgba(15, 15, 15, 0.96) 64%, rgba(192, 39, 45, 0.14) 100%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 26px;
+  }
+  .pm-brands-foot__copy {
+    max-width: 640px;
+  }
+  .pm-brands-foot__title {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(21px, 2.2vw, 26px);
+    line-height: 1.06;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+  }
+  .pm-brands-foot__desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.54;
+    color: var(--pm-ink-body);
+  }
+
+  /* ==================== RODAPÉ INSTITUCIONAL ==================== */
+  .pm-footer {
+    position: relative;
+    background:
+      radial-gradient(54% 72% at 50% 0%, rgba(192, 39, 45, 0.075), transparent 64%),
+      var(--pm-bg-void);
+    border-top: 1px solid var(--pm-line-strong);
+    padding: clamp(58px, 6.5vw, 84px) 0 32px;
+    overflow: hidden;
+  }
+
+  .pm-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.72fr) minmax(0, 1.02fr) minmax(0, 1.18fr);
+    gap: clamp(28px, 3.8vw, 48px);
+    padding-bottom: 44px;
+    border-bottom: 1px solid var(--pm-line);
+  }
+
+  .pm-footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .pm-footer__logo {
+    display: inline-flex;
+    align-items: center;
+    transition: opacity var(--t-ui) ease;
+  }
+  .pm-footer__logo img { height: 32px; width: auto; }
+  .pm-footer__desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--pm-ink-body);
+    max-width: 340px;
+  }
+  .pm-footer__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--pm-line-strong);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--pm-ink-light);
+  }
+  .pm-footer__rating-star {
+    color: var(--pm-gold);
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .pm-footer__col-title {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--pm-white);
+  }
+  .pm-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pm-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--pm-ink-body);
+    transition: color var(--t-ui) ease, transform var(--t-ui) var(--ease-out);
+  }
+
+  .pm-footer__office {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pm-footer__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--pm-ink-light);
+  }
+  .pm-footer__addr {
+    font-style: normal;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--pm-ink-body);
+  }
+  .pm-footer__addr strong {
+    display: block;
+    color: var(--pm-ink-light);
+    font-weight: 600;
+  }
+  .pm-footer__note {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--pm-ink-muted);
+  }
+  .pm-footer__office-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .pm-footer__bottom {
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+  }
+  .pm-footer__copy {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--pm-ink-muted);
+  }
+  .pm-footer__bottom-right {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+  }
+  .pm-footer__scope {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pm-ink-muted);
+  }
+  .pm-footer__legal {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pm-ink-body);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 160ms ease;
+  }
+  .pm-footer__legal:hover {
+    color: var(--pm-white);
+  }
+  .pm-back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 13px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--pm-rim-subtle);
+    border-top-color: var(--pm-rim-specular);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pm-ink-light);
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease-out;
+  }
+  .pm-back-top:active { transform: scale(0.96); }
+  .pm-back-top svg {
+    width: 13px;
+    height: 13px;
+    color: var(--pm-red-vibrant);
+    transition: transform 180ms var(--ease-out);
+  }
+
+  /* ==================== SUBTLE CHOREOGRAPHED HERO ENTRANCE ==================== */
+  .pm-enter {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: pm-fade-up 460ms var(--ease-out) forwards;
+  }
+  .pm-enter--d1 { animation-delay: 40ms; }
+  .pm-enter--d2 { animation-delay: 110ms; }
+  .pm-enter--d3 { animation-delay: 180ms; }
+  .pm-enter--d4 { animation-delay: 250ms; }
+
+  @keyframes pm-fade-up {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ==================== POINTER-FINE HOVER GATING (APPLE v3) ==================== */
+  @media (hover: hover) and (pointer: fine) {
+    .pm-brand:hover { opacity: 0.88; }
+    .pm-nav__link:hover { color: var(--pm-white); background: rgba(255, 255, 255, 0.08); }
+    .pm-btn--primary:hover {
+      background: var(--pm-red-vibrant);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 32px -10px var(--pm-red-glow);
+    }
+    .pm-btn--glass:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--pm-rim-strong);
+    }
+    .pm-btn--outline-red:hover {
+      background: var(--pm-white);
+      color: var(--pm-red);
+      border-color: var(--pm-white);
+      box-shadow: 0 10px 26px -12px rgba(255, 255, 255, 0.45);
+    }
+    .pm-link-arrow:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--pm-rim-strong);
+      color: var(--pm-white);
+    }
+    .pm-link-arrow:hover svg {
+      transform: translateX(4px);
+    }
+    .pm-btn:hover svg { transform: translateX(3px); }
+    .pm-btn.pm-btn--outline-red:hover svg { transform: none; }
+    .pm-btn--down:hover svg { transform: translateY(2px); }
+    .pm-hamburger:hover,
+    .pm-drawer__close:hover,
+    .pm-showroom__step-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--pm-rim-strong);
+      color: var(--pm-white);
+    }
+    .pm-drawer__link:hover {
+      color: var(--pm-red);
+      transform: translateX(4px);
+    }
+    .pm-crumb a:hover { color: var(--pm-white); }
+    .pm-model-chip:hover {
+      background: var(--pm-red-soft);
+      border-color: var(--pm-red-border-strong);
+      color: var(--pm-white);
+    }
+    .pm-dock-card:not(.is-active):hover {
+      border-color: var(--pm-red-border);
+      transform: translateY(-2px);
+    }
+    .pm-dock-card:not(.is-active):hover .pm-dock-card__img {
+      opacity: 0.52;
+      transform: scale(1.01);
+    }
+    .pm-scenario-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pm-red-border-strong);
+      box-shadow: 0 34px 72px -34px rgba(192, 39, 45, 0.28);
+    }
+    .pm-scenario-card:hover .pm-scenario-card__img {
+      transform: scale(1.08);
+      filter: contrast(1.1) saturate(1.02);
+    }
+    .pm-brand-tab:not(.is-active):hover {
+      color: var(--pm-white);
+      background: rgba(255, 255, 255, 0.10);
+      border-color: var(--pm-rim-strong);
+    }
+    .pm-brand-tile:hover {
+      border-color: var(--pm-red-border-strong);
+      background: linear-gradient(180deg, rgba(192, 39, 45, 0.14) 0%, rgba(14, 14, 14, 0.98) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -22px var(--pm-red-glow);
+    }
+    .pm-brand-tile:hover .pm-brand-tile__cat {
+      color: var(--pm-red-vibrant);
+    }
+    .pm-brand-tile:hover .pm-brand-tile__name {
+      color: var(--pm-white);
+    }
+    .pm-brand-tile:hover .pm-brand-tile__arrow {
+      color: var(--pm-red-vibrant);
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+    .pm-footer__logo:hover { opacity: 0.86; }
+    .pm-footer__links a:hover {
+      color: var(--pm-white);
+      transform: translateX(3px);
+    }
+    .pm-back-top:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--pm-rim-strong);
+      color: var(--pm-white);
+    }
+    .pm-back-top:hover svg {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+  @media (max-width: 1080px) {
+    .pm-nav { display: none; }
+    .pm-hamburger { display: inline-flex; }
+    .pm-veh-hero {
+      padding: 98px 0 36px;
+    }
+    .pm-veh-topbar {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .pm-showroom__body {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .pm-dock {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pm-scenarios-grid {
+      grid-template-columns: 1fr;
+    }
+    .pm-brands-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .pm-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .pm-header {
+      top: 10px;
+      width: calc(100% - 16px);
+      padding: 8px 12px 8px 14px;
+    }
+    .pm-brand img { height: 24px; }
+    .pm-header__consult { display: none; }
+    .pm-header__actions .pm-btn--sm { padding: 0 14px; }
+    .pm-veh-hero { padding: 84px 0 28px; }
+    .pm-showroom { min-height: 460px; }
+    .pm-showroom__top { padding: 18px 18px 0; }
+    .pm-showroom__body { padding: 20px 18px 22px; }
+    .pm-showroom::before,
+    .pm-showroom::after { display: none; }
+    .pm-dock-card { height: 96px; padding: 12px 13px; }
+    .pm-dock-card__name { font-size: 19px; }
+    .pm-brand-search {
+      width: 100%;
+      flex: 1 1 100%;
+    }
+    .pm-brands-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .pm-brands-foot {
+      padding: 18px 16px;
+    }
+    .pm-brands-foot .pm-btn {
+      width: 100%;
+    }
+    .pm-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .pm-showroom__actions {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .pm-showroom__actions .pm-btn {
+      width: 100%;
+    }
+    .pm-dock {
+      grid-template-columns: 1fr;
+    }
+    .pm-scenario-card__media {
+      height: 212px;
+    }
+    .pm-scenario-card__body {
+      padding: 16px;
+    }
+    .pm-ba-grid {
+      grid-template-columns: 1fr;
+    }
+    .pm-brands-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  /* ==================== REDUCED MOTION (ACCESSIBILITY) ==================== */
+  @media (prefers-reduced-motion: reduce) {
+    .pm-cursor-glow { display: none; }
+    .pm-pulse-dot { animation: none; }
+    .pm-enter {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+    .pm-showroom__photo,
+    .pm-showroom__body,
+    .pm-dock-card,
+    .pm-dock-card__img,
+    .pm-scenario-card,
+    .pm-scenario-card__img,
+    .pm-link-arrow,
+    .pm-back-top,
+    .pm-footer__links a,
+    .pm-btn,
+    .pm-drawer__panel {
+      animation: none;
+      transition-property: opacity, background-color, border-color, color;
+      transition-duration: 160ms;
+      transform: none;
+      filter: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="pm-cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ==================== FLOATING GLASS HEADER ==================== -->
+<header class="pm-header" id="siteHeader">
+  <a href="index.html" class="pm-brand" aria-label="Prime Motorsport Performance — Início">
+    <img src="assets/img/logo-prime-branco.png" alt="Prime Motorsport Performance">
+  </a>
+
+  <nav class="pm-nav" aria-label="Navegação principal">
+    <a class="pm-nav__link" href="index.html">Início</a>
+    <a class="pm-nav__link" href="servicos.html">Serviços</a>
+    <a class="pm-nav__link is-active" href="veiculos.html" aria-current="page">Veículos</a>
+    <a class="pm-nav__link" href="sobre.html">Sobre</a>
+    <a class="pm-nav__link" href="contato.html">Contato</a>
+  </nav>
+
+  <div class="pm-header__actions">
+    <a href="https://wa.me/5519996991562?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Ve%C3%ADculos%20da%20Prime%20Motorsport%20e%20quero%20falar%20com%20um%20consultor."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="pm-btn pm-btn--outline-red pm-btn--sm pm-header__consult">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.5 20.5 4.7 16.5a8.2 8.2 0 1 1 3.1 3l-4.3 1z"/>
+        <path d="M8.9 8.4c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .6.5l.7 1.7c.1.3 0 .5-.1.7l-.4.5c-.1.2-.2.3 0 .6a7 7 0 0 0 3 2.6c.3.1.5.1.7-.1l.5-.6c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5a1.9 1.9 0 0 1-1.3 1.6c-.5.2-1.2.2-3.4-.8a9.6 9.6 0 0 1-4-4.2c-.6-1.3-.4-2.3 0-2.9z"/>
+      </svg>
+      <span>Falar com consultor</span>
+    </a>
+
+    <a href="licenciado.html"
+       class="pm-btn pm-btn--primary pm-btn--sm">
+      <span class="pm-header__cta-label">Seja um licenciado</span>
+    </a>
+
+    <button type="button" class="pm-hamburger" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menu de navegação">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="pm-drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="pm-drawer__backdrop" id="drawerBackdrop"></div>
+  <nav class="pm-drawer__panel" aria-label="Menu mobile">
+    <div>
+      <div class="pm-drawer__head">
+        <img src="assets/img/logo-prime-branco.png" alt="Prime Motorsport Performance">
+        <button type="button" class="pm-drawer__close" id="drawerClose" aria-label="Fechar menu">✕</button>
+      </div>
+      <div class="pm-drawer__links">
+        <a class="pm-drawer__link" href="index.html">Início</a>
+        <a class="pm-drawer__link" href="servicos.html">Serviços</a>
+        <a class="pm-drawer__link is-active" href="veiculos.html" aria-current="page">Veículos</a>
+        <a class="pm-drawer__link" href="sobre.html">Sobre</a>
+        <a class="pm-drawer__link" href="licenciado.html">Licenciado</a>
+        <a class="pm-drawer__link" href="contato.html">Contato</a>
+      </div>
+    </div>
+
+    <div class="pm-drawer__foot">
+      <a href="https://wa.me/5519996991562?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Ve%C3%ADculos%20da%20Prime%20Motorsport%20e%20quero%20falar%20com%20um%20consultor."
+         target="_blank"
+         rel="noopener noreferrer"
+         class="pm-btn pm-btn--primary">
+        <img src="assets/icons/icon-whatsapp2.svg" alt="" aria-hidden="true">
+        <span>Falar com consultor</span>
+      </a>
+      <p class="pm-drawer__addr">Av. Padre Antônio Vann Ess, 1704 · Rosário<br>Pirassununga/SP · Dinamômetro 4x2 próprio</p>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+<!-- =========================================================================
+     DOBRA 01 — GARAGEM SHOWROOM EDITORIAL (HERO FOTOGRÁFICO INTERATIVO)
+     Busca instantânea de modelo + Palco widescreen com 4 fotografias + Dock 4 linhas
+     ========================================================================= -->
+<section class="pm-veh-hero" id="topo-veiculos" aria-labelledby="veiculosHeroHeading">
+  <div class="pm-container">
+
+    <!-- FAIXA EDITORIAL SUPERIOR -->
+    <div class="pm-veh-topbar pm-enter pm-enter--d1">
+      <div>
+        <nav class="pm-crumb" aria-label="Navegação estrutural">
+          <a href="index.html">Início</a>
+          <span class="pm-crumb__sep" aria-hidden="true">/</span>
+          <span class="pm-crumb__cur">Veículos</span>
+        </nav>
+
+        <h1 class="pm-veh-title" id="veiculosHeroHeading">
+          DA PICAPE À SAFRA.<br>
+          <span class="pm-red">SUA MÁQUINA</span> EM OUTRO NÍVEL.
+        </h1>
+      </div>
+
+      <p class="pm-veh-sub">
+        Calibração eletrônica sob medida para <strong>mais de 50 marcas</strong> — selecione abaixo a linha do seu veículo para explorar ganhos, aplicações e modelos mais atendidos em nossa oficina.
+      </p>
+    </div>
+
+    <!-- PALCO FOTOGRÁFICO INTERATIVO FULL-WIDTH -->
+    <div class="pm-showroom pm-enter pm-enter--d2" id="vehicleShowroom">
+      <div class="pm-showroom__layers" aria-hidden="true">
+        <div class="pm-showroom__photo is-active" data-cat="picapes">
+          <img src="assets/img/veh-picapes-ram.jpg" alt="Picape RAM diesel atendida na Prime Motorsport">
+        </div>
+        <div class="pm-showroom__photo" data-cat="carros">
+          <img src="assets/img/veh-carros-bmw.jpg" alt="BMW sobre o dinamômetro 4x2 próprio da Prime Motorsport">
+        </div>
+        <div class="pm-showroom__photo" data-cat="pesada">
+          <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1600&q=85" alt="Caminhão de linha pesada na rodovia">
+        </div>
+        <div class="pm-showroom__photo" data-cat="agricola">
+          <img src="https://images.unsplash.com/photo-1530267981375-f0de937f5f13?auto=format&fit=crop&w=1600&q=85" alt="Trator agrícola operando em alta demanda no campo">
+        </div>
+      </div>
+
+      <div class="pm-showroom__scrim" aria-hidden="true"></div>
+
+      <!-- HUD SUPERIOR DO PALCO -->
+      <div class="pm-showroom__top">
+        <span class="pm-showroom__tag" id="stageTag">
+          <span class="pm-pulse-dot" aria-hidden="true"></span>
+          <span id="stageTagText">01 // CARRO-CHEFE · MAIOR VOLUME DIÁRIO</span>
+        </span>
+
+        <div class="pm-showroom__nav-ctrl">
+          <span class="pm-showroom__counter" id="stageCounter">01 / 04</span>
+          <button type="button" class="pm-showroom__step-btn" id="stagePrev" aria-label="Categoria anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="pm-showroom__step-btn" id="stageNext" aria-label="Próxima categoria">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- CONTEÚDO EDITORIAL VIVO SOBRE A FOTOGRAFIA -->
+      <div class="pm-showroom__body" id="stageBody">
+        <div class="pm-showroom__copy">
+          <h2 class="pm-showroom__cat-title" id="stageTitle">Picapes Diesel</h2>
+          <p class="pm-showroom__desc" id="stageDesc">
+            Nosso maior volume diário em Pirassununga/SP: fim do delay de pedal, torque expressivo em baixa rotação, ultrapassagens seguras com carga e soluções completas de EGR, DPF e ARLA 32 via Remap.
+          </p>
+
+          <div class="pm-showroom__metrics">
+            <div class="pm-metric-pill pm-metric-pill--accent">
+              <span class="pm-metric-pill__label" id="stageMetric1Label">GANHO MÉDIO TÍPICO</span>
+              <span class="pm-metric-pill__val" id="stageMetric1Val">+25% A 35% TORQUE</span>
+            </div>
+            <div class="pm-metric-pill">
+              <span class="pm-metric-pill__label" id="stageMetric2Label">CALIBRAÇÕES DISPONÍVEIS</span>
+              <span class="pm-metric-pill__val" id="stageMetric2Val">STAGE 1 · EGR · DPF · PEDAL</span>
+            </div>
+          </div>
+
+          <div class="pm-showroom__actions">
+            <a href="https://wa.me/5519996991562?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Ve%C3%ADculos%20da%20Prime%20e%20gostaria%20de%20consultar%20o%20Remap%20para%20a%20minha%20picape."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="pm-btn pm-btn--primary"
+               id="stageWaCta">
+              <img src="assets/icons/icon-whatsapp2.svg" alt="" aria-hidden="true">
+              <span id="stageWaLabel">Consultar minha picape</span>
+            </a>
+
+            <a href="#cenario-rodovia" class="pm-btn pm-btn--glass pm-btn--down" id="stageAnchorBtn">
+              <span id="stageAnchorLabel">Ver o que muda na prática</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/>
+                <path d="m19 12-7 7-7-7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="pm-models-glass" aria-label="Modelos frequentes nesta categoria">
+          <div class="pm-models-glass__head">
+            <span>EXEMPLOS FREQUENTES NA OFICINA</span>
+            <span class="pm-models-glass__scope" id="stageModelsScope">CLIQUE P/ CONSULTAR</span>
+          </div>
+          <div class="pm-models-glass__chips" id="stageModelChips">
+            <button type="button" class="pm-model-chip">Toyota Hilux 2.8</button>
+            <button type="button" class="pm-model-chip">Ford Ranger 3.2 / V6</button>
+            <button type="button" class="pm-model-chip">Chevrolet S10 2.8</button>
+            <button type="button" class="pm-model-chip">VW Amarok V6</button>
+            <button type="button" class="pm-model-chip">RAM 2500 / 3500</button>
+            <button type="button" class="pm-model-chip">L200 Triton</button>
+            <button type="button" class="pm-model-chip">Nissan Frontier</button>
+          </div>
+          <p class="pm-models-glass__note" id="stageModelsNote">
+            + dezenas de outros modelos e motorizações diesel / flex sob consulta
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- DOCK FOTOGRÁFICO DE 4 LINHAS INTERATIVAS -->
+    <div class="pm-dock pm-enter pm-enter--d3" id="vehicleDock" role="tablist" aria-label="Selecionar linha de veículos">
+      <button type="button" class="pm-dock-card is-active" role="tab" aria-selected="true" data-cat="picapes">
+        <img class="pm-dock-card__img" src="assets/img/veh-picapes-ram.jpg" alt="" aria-hidden="true">
+        <span class="pm-dock-card__scrim" aria-hidden="true"></span>
+        <span class="pm-dock-card__top">
+          <span class="pm-dock-card__num">01 /</span>
+          <span class="pm-dock-card__stat">Carro-chefe</span>
+        </span>
+        <span class="pm-dock-card__foot">
+          <span class="pm-dock-card__name">Picapes Diesel</span>
+          <span class="pm-dock-card__sub">Hilux, S10, Ranger, Amarok, RAM</span>
+        </span>
+      </button>
+
+      <button type="button" class="pm-dock-card" role="tab" aria-selected="false" data-cat="carros">
+        <img class="pm-dock-card__img" src="assets/img/veh-carros-bmw.jpg" alt="" aria-hidden="true">
+        <span class="pm-dock-card__scrim" aria-hidden="true"></span>
+        <span class="pm-dock-card__top">
+          <span class="pm-dock-card__num">02 /</span>
+          <span class="pm-dock-card__stat">Dyno 4x2</span>
+        </span>
+        <span class="pm-dock-card__foot">
+          <span class="pm-dock-card__name">Carros &amp; SUVs</span>
+          <span class="pm-dock-card__sub">VW TSI, BMW, Audi, Mercedes, SUVs</span>
+        </span>
+      </button>
+
+      <button type="button" class="pm-dock-card" role="tab" aria-selected="false" data-cat="pesada">
+        <img class="pm-dock-card__img" src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80" alt="" aria-hidden="true">
+        <span class="pm-dock-card__scrim" aria-hidden="true"></span>
+        <span class="pm-dock-card__top">
+          <span class="pm-dock-card__num">03 /</span>
+          <span class="pm-dock-card__stat">Frota &amp; Rota</span>
+        </span>
+        <span class="pm-dock-card__foot">
+          <span class="pm-dock-card__name">Linha Pesada</span>
+          <span class="pm-dock-card__sub">Scania, Volvo, DAF, Mercedes, Iveco</span>
+        </span>
+      </button>
+
+      <button type="button" class="pm-dock-card" role="tab" aria-selected="false" data-cat="agricola">
+        <img class="pm-dock-card__img" src="https://images.unsplash.com/photo-1530267981375-f0de937f5f13?auto=format&fit=crop&w=900&q=80" alt="" aria-hidden="true">
+        <span class="pm-dock-card__scrim" aria-hidden="true"></span>
+        <span class="pm-dock-card__top">
+          <span class="pm-dock-card__num">04 /</span>
+          <span class="pm-dock-card__stat">Safra &amp; Campo</span>
+        </span>
+        <span class="pm-dock-card__foot">
+          <span class="pm-dock-card__name">Linha Agrícola</span>
+          <span class="pm-dock-card__sub">John Deere, Case, New Holland, Valtra</span>
+        </span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================================
+     DOBRA 02 — NA PRÁTICA: O QUE MUDA AO VOLANTE (BENTO ANTES × DEPOIS)
+     Copy estratégica baseada em cenários reais de uso — ZERO repetição do Hero
+     ========================================================================= -->
+<section class="pm-section pm-section--base pm-scenarios-sec pm-scroll-split" id="na-pratica" aria-labelledby="cenariosHeading">
+  <div class="pm-container">
+    <div class="pm-section-head pm-scroll-unit">
+      <div class="pm-section-head__copy">
+        <p class="pm-kicker">Na prática · Sintoma original × Pós-Remap</p>
+        <h2 class="pm-display-lg" id="cenariosHeading">
+          O que realmente muda <span class="pm-red">quando você pisa no acelerador.</span>
+        </h2>
+      </div>
+      <div class="pm-section-head__aside">
+        <p class="pm-lead">
+          Mais importante do que um número bonito na ficha é como o veículo responde nos momentos em que você realmente precisa de força e confiabilidade.
+        </p>
+      </div>
+    </div>
+
+    <div class="pm-scenarios-grid">
+      <!-- CENÁRIO 01: ULTRAPASSAGEM & RODOVIA COM CARGA -->
+      <article class="pm-scenario-card pm-scroll-unit" id="cenario-rodovia" aria-labelledby="cen01Heading">
+        <div class="pm-scenario-card__media">
+          <img class="pm-scenario-card__img pm-scenario-card__img--c1" src="assets/img/cenario-01-ultrapassagem.jpg" alt="Picape ultrapassando caminhão em rodovia de serra" loading="lazy">
+          <div class="pm-scenario-card__scrim" aria-hidden="true"></div>
+          <div class="pm-scenario-card__media-top">
+            <span class="pm-scenario-card__code">CENÁRIO 01 // ESTRADA &amp; CARGA</span>
+            <span class="pm-scenario-card__tag">Fim do delay</span>
+          </div>
+          <div class="pm-scenario-card__title-wrap">
+            <h3 class="pm-scenario-card__title" id="cen01Heading">Ultrapassagem curta &amp; subida carregado</h3>
+          </div>
+        </div>
+
+        <div class="pm-scenario-card__body">
+          <div class="pm-ba-grid">
+            <div class="pm-ba-box">
+              <span class="pm-ba-label"><i></i>Original de fábrica</span>
+              <p>Você pisa para ultrapassar ou subir a serra com carga e o pedal "pensa" antes de reagir — obrigando o câmbio a reduzir duas marchas com giro alto.</p>
+            </div>
+            <div class="pm-ba-box pm-ba-box--after">
+              <span class="pm-ba-label"><i></i>Com Remap Prime</span>
+              <p>A resposta do acelerador fica imediata direto na ECU, o torque desperta em baixa rotação e a retomada acontece com firmeza e margem segura.</p>
+            </div>
+          </div>
+
+          <div class="pm-scenario-card__foot">
+            <span class="pm-scenario-card__apply"><i></i>Comum em picapes diesel, SUVs e utilitários</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CENÁRIO 02: RESPOSTA ESPORTIVA & PRECISÃO EM ALTA -->
+      <article class="pm-scenario-card pm-scroll-unit" id="cenario-performance" aria-labelledby="cen02Heading">
+        <div class="pm-scenario-card__media">
+          <img class="pm-scenario-card__img pm-scenario-card__img--c2" src="assets/img/cenario-02-dyno-turbo.jpg" alt="Carro esportivo turbo preso no dinamômetro em oficina de calibração" loading="lazy">
+          <div class="pm-scenario-card__scrim" aria-hidden="true"></div>
+          <div class="pm-scenario-card__media-top">
+            <span class="pm-scenario-card__code">CENÁRIO 02 // PERFORMANCE TURBO</span>
+            <span class="pm-scenario-card__tag">Dyno 4x2</span>
+          </div>
+          <div class="pm-scenario-card__title-wrap">
+            <h3 class="pm-scenario-card__title" id="cen02Heading">Motor turbo travado por software</h3>
+          </div>
+        </div>
+
+        <div class="pm-scenario-card__body">
+          <div class="pm-ba-grid">
+            <div class="pm-ba-box">
+              <span class="pm-ba-label"><i></i>Original de fábrica</span>
+              <p>O conjunto mecânico tem folga de sobra, mas mapas globais conservadores seguram pressão, limitam velocidade e deixam o carro "amarrado" em média e alta.</p>
+            </div>
+            <div class="pm-ba-box pm-ba-box--after">
+              <span class="pm-ba-label"><i></i>Com Remap Prime</span>
+              <p>Entrega linear até o corte, validada com curva de antes e depois em nosso dinamômetro 4x2 próprio — mantendo todas as proteções térmicas ativas.</p>
+            </div>
+          </div>
+
+          <div class="pm-scenario-card__foot">
+            <span class="pm-scenario-card__apply"><i></i>Ideal para TSI, BMW, Audi, Mercedes e esportivos</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CENÁRIO 03: FIM DO MODO DE EMERGÊNCIA & PARADAS EM ROTA -->
+      <article class="pm-scenario-card pm-scroll-unit" id="cenario-diesel" aria-labelledby="cen03Heading">
+        <div class="pm-scenario-card__media">
+          <img class="pm-scenario-card__img pm-scenario-card__img--c3" src="assets/img/cenario-03-painel-falha.jpg" alt="Painel diesel com luz de injeção eletrônica e alerta acesos em rodovia" loading="lazy">
+          <div class="pm-scenario-card__scrim" aria-hidden="true"></div>
+          <div class="pm-scenario-card__media-top">
+            <span class="pm-scenario-card__code">CENÁRIO 03 // CONFIABILIDADE DIESEL</span>
+            <span class="pm-scenario-card__tag">EGR · DPF · ARLA</span>
+          </div>
+          <div class="pm-scenario-card__title-wrap">
+            <h3 class="pm-scenario-card__title" id="cen03Heading">Luz acesa, corte de força &amp; prejuízo</h3>
+          </div>
+        </div>
+
+        <div class="pm-scenario-card__body">
+          <div class="pm-ba-grid">
+            <div class="pm-ba-box">
+              <span class="pm-ba-label"><i></i>Problema recorrente</span>
+              <p>Falhas repetidas em EGR, DPF ou ARLA 32 derrubam o veículo em modo de emergência no meio da viagem ou da entrega, gerando oficina, atraso e alto custo.</p>
+            </div>
+            <div class="pm-ba-box pm-ba-box--after">
+              <span class="pm-ba-label"><i></i>Solução Eletrônica Prime</span>
+              <p>Diagnóstico OEM completo + parametrização definitiva via Remap na ECU original — sem emuladores paralelos e sem cortar chicotes — devolvendo previsibilidade.</p>
+            </div>
+          </div>
+
+          <div class="pm-scenario-card__foot">
+            <span class="pm-scenario-card__apply"><i></i>Picapes diesel, vans, caminhões e frotas</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CENÁRIO 04: PRODUTIVIDADE EM SAFRA & TRABALHO CONTÍNUO -->
+      <article class="pm-scenario-card pm-scroll-unit" id="cenario-campo" aria-labelledby="cen04Heading">
+        <div class="pm-scenario-card__media">
+          <img class="pm-scenario-card__img pm-scenario-card__img--c4" src="assets/img/cenario-04-trator-safra.jpg" alt="Trator agrícola pesado puxando implemento na lavoura ao entardecer" loading="lazy">
+          <div class="pm-scenario-card__scrim" aria-hidden="true"></div>
+          <div class="pm-scenario-card__media-top">
+            <span class="pm-scenario-card__code">CENÁRIO 04 // CAMPO &amp; PRODUTIVIDADE</span>
+            <span class="pm-scenario-card__tag">Safra contínua</span>
+          </div>
+          <div class="pm-scenario-card__title-wrap">
+            <h3 class="pm-scenario-card__title" id="cen04Heading">Queda de giro sob implemento pesado</h3>
+          </div>
+        </div>
+
+        <div class="pm-scenario-card__body">
+          <div class="pm-ba-grid">
+            <div class="pm-ba-box">
+              <span class="pm-ba-label"><i></i>Original no trabalho</span>
+              <p>Em solo pesado ou aclive contínuo, o motor perde rotação, força o operador a reduzir marcha toda hora e derruba a área trabalhada por hora de safra.</p>
+            </div>
+            <div class="pm-ba-box pm-ba-box--after">
+              <span class="pm-ba-label"><i></i>Com Remap Agrícola</span>
+              <p>Reserva extra de torque exatamente na faixa de trabalho constante, mantendo velocidade operacional firme, menos esforço térmico e melhor uso do diesel.</p>
+            </div>
+          </div>
+
+          <div class="pm-scenario-card__foot">
+            <span class="pm-scenario-card__apply"><i></i>Tratores, colheitadeiras e pulverizadores</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     DOBRA 03 — DIRETÓRIO INTERATIVO DE +50 MARCAS (#marcas)
+     Abas Apple v3 filtráveis + busca instantânea + clique direto por montadora
+     ========================================================================= -->
+<section class="pm-section pm-section--void pm-brands-sec" id="marcas" aria-labelledby="marcasHeading">
+  <div class="pm-container">
+    <div class="pm-section-head">
+      <div class="pm-section-head__copy">
+        <p class="pm-kicker">Cobertura de centrais · +50 montadoras</p>
+        <h2 class="pm-display-lg" id="marcasHeading">
+          Mais de 50 marcas atendidas <span class="pm-red">com equipamentos originais.</span>
+        </h2>
+      </div>
+      <div class="pm-section-head__aside">
+        <p class="pm-lead">
+          Filtre por linha ou clique diretamente na montadora do seu veículo para consultar compatibilidade da ECU e ganhos estimados com nosso time.
+        </p>
+      </div>
+    </div>
+
+    <div class="pm-brands-toolbar">
+      <div class="pm-brand-tabs" id="brandFilterTabs" role="tablist" aria-label="Filtrar marcas por linha">
+        <button type="button" class="pm-brand-tab is-active" role="tab" aria-selected="true" data-filter="all">
+          <span>Todas</span><span class="pm-brand-tab__count">52</span>
+        </button>
+        <button type="button" class="pm-brand-tab" role="tab" aria-selected="false" data-filter="picapes">
+          <span>Picapes</span><span class="pm-brand-tab__count">10</span>
+        </button>
+        <button type="button" class="pm-brand-tab" role="tab" aria-selected="false" data-filter="carros">
+          <span>Carros &amp; SUVs</span><span class="pm-brand-tab__count">24</span>
+        </button>
+        <button type="button" class="pm-brand-tab" role="tab" aria-selected="false" data-filter="pesada">
+          <span>Linha Pesada</span><span class="pm-brand-tab__count">10</span>
+        </button>
+        <button type="button" class="pm-brand-tab" role="tab" aria-selected="false" data-filter="agricola">
+          <span>Agrícola</span><span class="pm-brand-tab__count">8</span>
+        </button>
+      </div>
+
+      <label class="pm-brand-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="search" id="brandSearchInput" maxlength="60" placeholder="Filtrar montadora..." autocomplete="off" aria-label="Filtrar montadora pelo nome">
+      </label>
+    </div>
+
+    <div class="pm-brands-grid" id="brandsGrid" aria-live="polite"></div>
+
+    <div class="pm-brands-empty" id="brandsEmpty">
+      <p>Não encontrou <strong id="brandsEmptyTerm">essa marca</strong> na lista rápida? Trabalhamos com mais de 50 montadoras — consulte nossa bancada direto no WhatsApp.</p>
+      <a href="https://wa.me/5519996991562?text=Ol%C3%A1!%20Gostaria%20de%20verificar%20se%20a%20Prime%20atende%20o%20meu%20ve%C3%ADculo%20no%20Remap%3A%20"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="pm-btn pm-btn--primary"
+         id="brandsEmptyCta">
+        <img src="assets/icons/icon-whatsapp2.svg" alt="" aria-hidden="true">
+        <span>Consultar minha marca no WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="pm-brands-foot">
+      <div class="pm-brands-foot__copy">
+        <h3 class="pm-brands-foot__title">Seu modelo ou motorização é específico?</h3>
+        <p class="pm-brands-foot__desc">
+          Mesmo que não esteja listado acima, envie o modelo, ano e motor — checamos na hora a central eletrônica (ECU) e os ganhos reais possíveis.
+        </p>
+      </div>
+      <a href="https://wa.me/5519996991562?text=Ol%C3%A1!%20Vi%20a%20lista%20de%20marcas%20no%20site%20da%20Prime%20Motorsport%20e%20gostaria%20de%20consultar%20o%20Remap%20para%20o%20meu%20ve%C3%ADculo%20(Modelo%20%2F%20Ano%20%2F%20Motor)%3A%20"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="pm-btn pm-btn--primary">
+        <img src="assets/icons/icon-whatsapp2.svg" alt="" aria-hidden="true">
+        <span>Consultar meu veículo</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================================
+     RODAPÉ INSTITUCIONAL — PRIME MOTORSPORT PERFORMANCE
+     Navegação Multipage · 4 Serviços Oficiais · Sede Própria Pirassununga/SP
+     ========================================================================= -->
+<footer class="pm-footer" id="rodape">
+  <div class="pm-container">
+    <div class="pm-footer__grid">
+      <div class="pm-footer__brand">
+        <a href="index.html" class="pm-footer__logo" aria-label="Prime Motorsport Performance — Início">
+          <img src="assets/img/logo-prime-branco.png" alt="Prime Motorsport Performance">
+        </a>
+        <p class="pm-footer__desc">
+          Especialistas em reprogramação eletrônica de motor (Remap), diagnóstico eletrônico, soluções eletrônicas e recursos extras via software, com dinamômetro 4x2 próprio em Pirassununga/SP.
+        </p>
+        <div class="pm-footer__rating" aria-label="Avaliação 5,0 estrelas no Google com 37 avaliações verificadas">
+          <span class="pm-footer__rating-star" aria-hidden="true">★★★★★</span>
+          <span>5,0 Google · 37 avaliações</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="pm-footer__col-title">Navegação</h3>
+        <ul class="pm-footer__links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="veiculos.html">Veículos</a></li>
+          <li><a href="sobre.html">Sobre a Prime</a></li>
+          <li><a href="licenciado.html">Licenciado Prime</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="pm-footer__col-title">Serviços</h3>
+        <ul class="pm-footer__links">
+          <li><a href="servicos.html#remap-motor">Remap de Motor (ECU)</a></li>
+          <li><a href="servicos.html#solucoes-eletronicas">Soluções Eletrônicas</a></li>
+          <li><a href="servicos.html#diagnostico-dyno">Diagnóstico &amp; Dinamômetro 4x2</a></li>
+          <li><a href="servicos.html#recursos-extras">Recursos Extras via Software</a></li>
+        </ul>
+      </div>
+
+      <div class="pm-footer__office">
+        <h3 class="pm-footer__col-title">Oficina &amp; Localização</h3>
+        <span class="pm-footer__status">
+          <span class="pm-pulse-dot" aria-hidden="true"></span>
+          PIRASSUNUNGA/SP · SEDE PRÓPRIA
+        </span>
+        <address class="pm-footer__addr">
+          <strong>Av. Padre Antônio Vann Ess, 1704 — Rosário</strong>
+          Pirassununga — SP · CEP 13634-000, Brasil
+        </address>
+        <p class="pm-footer__note">Atendimento presencial mediante agendamento</p>
+        <div class="pm-footer__office-actions">
+          <a href="https://www.google.com/maps/search/?api=1&query=Av.+Padre+Ant%C3%B4nio+Vann+Ess,+1704+-+Ros%C3%A1rio,+Pirassununga+-+SP,+13634-000"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="pm-link-arrow">
+            <span>Google Maps</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m13 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/5519996991562?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Ve%C3%ADculos%20da%20Prime%20Motorsport%20e%20gostaria%20de%20agendar%20meu%20atendimento%20na%20oficina%20em%20Pirassununga."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="pm-btn pm-btn--primary pm-btn--sm">
+            <img src="assets/icons/icon-whatsapp2.svg" alt="" aria-hidden="true">
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pm-footer__bottom">
+      <p class="pm-footer__copy">© 2026 Prime Motorsport Performance. Todos os direitos reservados.</p>
+      <div class="pm-footer__bottom-right">
+        <a href="privacidade.html" class="pm-footer__legal">Política de Privacidade</a>
+        <span class="pm-footer__scope">100% Calibração Eletrônica · Sem venda de peças</span>
+        <a href="#topo-veiculos" class="pm-back-top" aria-label="Voltar ao topo da página">
+          <span>Topo</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5"/>
+            <path d="m5 12 7-7 7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* 1. Lenis Smooth Scroll */
+  if (typeof Lenis !== 'undefined' && !reduceMotion) {
+    new Lenis({
+      autoRaf: true,
+      autoToggle: true,
+      anchors: true,
+      allowNestedScroll: true,
+      naiveDimensions: true,
+      stopInertiaOnNavigate: true
+    });
+  }
+
+  /* 2. Floating Header Scroll State + Ambient Cursor Glow */
+  var header = document.getElementById('siteHeader');
+  var glow = document.getElementById('cursorGlow');
+
+  function onScroll() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (glow && !reduceMotion && finePointer) {
+    window.addEventListener('mousemove', function (e) {
+      glow.classList.add('is-visible');
+      glow.style.transform = 'translate(' + e.clientX + 'px, ' + e.clientY + 'px)';
+    }, { passive: true });
+  }
+
+  /* 3. Mobile Drawer (iOS Curve 0.32, 0.72, 0, 1) */
+  var menuToggle = document.getElementById('menuToggle');
+  var drawer = document.getElementById('mobileDrawer');
+  var drawerClose = document.getElementById('drawerClose');
+  var drawerBackdrop = document.getElementById('drawerBackdrop');
+  var drawerLinks = Array.prototype.slice.call(document.querySelectorAll('.pm-drawer__link'));
+
+  function setDrawer(open) {
+    if (!drawer || !menuToggle) return;
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    menuToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  if (menuToggle) menuToggle.addEventListener('click', function () { setDrawer(!drawer.classList.contains('is-open')); });
+  if (drawerClose) drawerClose.addEventListener('click', function () { setDrawer(false); });
+  if (drawerBackdrop) drawerBackdrop.addEventListener('click', function () { setDrawer(false); });
+  drawerLinks.forEach(function (l) { l.addEventListener('click', function () { setDrawer(false); }); });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) setDrawer(false);
+  });
+
+  /* 4. Interactive Photographic Garage Showroom (Dobra 01) */
+  var showroomData = [
+    {
+      id: 'picapes',
+      counter: '01 / 04',
+      tag: '01 // CARRO-CHEFE · MAIOR VOLUME DIÁRIO',
+      title: 'Picapes Diesel',
+      desc: 'Nosso maior volume diário em Pirassununga/SP: fim do delay de pedal, torque expressivo em baixa rotação, ultrapassagens seguras com carga e soluções completas de EGR, DPF e ARLA 32 via Remap.',
+      m1Label: 'GANHO MÉDIO TÍPICO',
+      m1Val: '+25% A 35% TORQUE',
+      m2Label: 'CALIBRAÇÕES DISPONÍVEIS',
+      m2Val: 'STAGE 1 · EGR · DPF · PEDAL',
+      waLabel: 'Consultar minha picape',
+      waMsg: 'Olá! Vim pela página de Veículos da Prime e gostaria de consultar o Remap para a minha picape (Modelo / Ano / Motor): ',
+      anchorHref: '#cenario-rodovia',
+      anchorLabel: 'Ver o que muda na prática',
+      models: ['Toyota Hilux 2.8', 'Ford Ranger 3.2 / V6', 'Chevrolet S10 2.8', 'VW Amarok V6', 'RAM 2500 / 3500', 'L200 Triton', 'Nissan Frontier'],
+      keywords: ['hilux', 'sw4', 'ranger', 's10', 'trailblazer', 'amarok', 'ram', '2500', '3500', '1500', 'l200', 'triton', 'frontier', 'toro', 'titano', 'picape', 'caminhonete'],
+      note: '+ dezenas de outros modelos e motorizações diesel / flex sob consulta'
+    },
+    {
+      id: 'carros',
+      counter: '02 / 04',
+      tag: '02 // ESPORTIVOS, TURBO & SUVS · DYNO 4X2',
+      title: 'Carros & SUVs',
+      desc: 'Aceleração linear, retomadas muito mais fortes em rodovia e validação real em nosso dinamômetro 4x2 próprio. Recursos extras como curva de pedal, Vmax e Pops & Bangs direto na ECU.',
+      m1Label: 'GANHO MÉDIO (TURBO)',
+      m1Val: '+20% A 40% POTÊNCIA',
+      m2Label: 'VALIDAÇÃO NA OFICINA',
+      m2Val: 'STAGE 1/2 · DYNO 4X2 · ECU',
+      waLabel: 'Consultar meu carro / SUV',
+      waMsg: 'Olá! Vim pela página de Veículos da Prime e gostaria de consultar o Remap para o meu carro/SUV (Modelo / Ano / Motor): ',
+      anchorHref: '#cenario-performance',
+      anchorLabel: 'Ver o que muda na prática',
+      models: ['VW Golf GTI / Jetta GLI', 'BMW 320i / 330i', 'Audi A3 / Q3 / A4', 'Mercedes C180 / C200', 'Jeep Compass / Commander', 'VW Polo / Nivus / T-Cross TSI', 'Porsche / Mini'],
+      keywords: ['golf', 'gti', 'jetta', 'gli', 'polo', 'nivus', 't-cross', 'tcross', 'tiguan', 'bmw', '320', '330', 'x1', 'x3', 'audi', 'a3', 'a4', 'q3', 'q5', 'mercedes', 'c180', 'c200', 'gla', 'jeep', 'compass', 'renegade', 'commander', 'civic', 'corolla', 'porsche', 'mini', 'volvo xc', 'suv', 'carro', 'tsi'],
+      note: '+ motores turbo e aspirados das principais montadoras nacionais e importadas'
+    },
+    {
+      id: 'pesada',
+      counter: '03 / 04',
+      tag: '03 // FROTA & TRANSPORTE · TORQUE EM ACLIVES',
+      title: 'Linha Pesada',
+      desc: 'Calibração focada em força constante em baixa e média rotação, menos trocas de marcha em serras, melhor rendimento de diesel por quilômetro rodado e soluções eletrônicas de ARLA 32 / EGR / DPF.',
+      m1Label: 'FOCO OPERACIONAL',
+      m1Val: '+15% A 25% TORQUE',
+      m2Label: 'ENGENHARIA EM ROTA',
+      m2Val: 'REMAP · ARLA 32 · EGR · DPF',
+      waLabel: 'Consultar linha pesada',
+      waMsg: 'Olá! Vim pela página de Veículos da Prime e gostaria de consultar o Remap e soluções eletrônicas para linha pesada / caminhão: ',
+      anchorHref: '#cenario-diesel',
+      anchorLabel: 'Ver o que muda na prática',
+      models: ['Scania R440 / R450 / S500', 'Volvo FH 460 / 540', 'Mercedes Actros / Axor', 'DAF XF / CF', 'VW Constellation / Delivery', 'Iveco Hi-Way / Daily', 'Sprinter / Master / Ducato'],
+      keywords: ['scania', 'volvo fh', 'fh', 'vm', 'mercedes', 'actros', 'axor', 'atego', 'accelo', 'daf', 'xf', 'cf', 'constellation', 'delivery', 'meteor', 'iveco', 'daily', 'hi-way', 'stralis', 'sprinter', 'master', 'ducato', 'transit', 'caminhao', 'caminhão', 'van', 'onibus', 'ônibus', 'frota', 'pesada'],
+      note: '+ caminhões leves, médios, extrapesados, vans e utilitários diesel'
+    },
+    {
+      id: 'agricola',
+      counter: '04 / 04',
+      tag: '04 // PRODUTIVIDADE NO CAMPO · SAFRA CONTÍNUA',
+      title: 'Linha Agrícola',
+      desc: 'Mais reserva de torque sob carga contínua no preparo de solo, plantio e colheita — entregando maior rendimento por hora trabalhada, estabilidade térmica e soluções eletrônicas seguras.',
+      m1Label: 'RENDIMENTO DE CAMPO',
+      m1Val: '+15% A 25% FORÇA',
+      m2Label: 'APLICAÇÃO AGRÍCOLA',
+      m2Val: 'TRATORES · COLHEITADEIRAS',
+      waLabel: 'Consultar máquina agrícola',
+      waMsg: 'Olá! Vim pela página de Veículos da Prime e gostaria de consultar o Remap para linha agrícola / trator / colheitadeira: ',
+      anchorHref: '#cenario-campo',
+      anchorLabel: 'Ver o que muda na prática',
+      models: ['John Deere Série 6 / 7 / 8', 'Case IH Magnum / Puma', 'New Holland T7 / T8 / CR', 'Valtra BH / Série A / T', 'Massey Ferguson', 'Jacto / Stara Pulverizadores'],
+      keywords: ['john deere', 'deere', 'case', 'magnum', 'puma', 'new holland', 'holland', 'valtra', 'massey', 'ferguson', 'jacto', 'stara', 'fendt', 'claas', 'trator', 'colheitadeira', 'pulverizador', 'agricola', 'agrícola', 'agro', 'safra', 'maquina', 'máquina'],
+      note: '+ tratores, colheitadeiras, pulverizadores e motores estacionários diesel'
+    }
+  ];
+
+  var currentIdx = 0;
+  var swapTimer = null;
+  var photos = Array.prototype.slice.call(document.querySelectorAll('.pm-showroom__photo'));
+  var dockCards = Array.prototype.slice.call(document.querySelectorAll('#vehicleDock .pm-dock-card'));
+  var stageBody = document.getElementById('stageBody');
+  var stageTagText = document.getElementById('stageTagText');
+  var stageCounter = document.getElementById('stageCounter');
+  var stageTitle = document.getElementById('stageTitle');
+  var stageDesc = document.getElementById('stageDesc');
+  var stageMetric1Label = document.getElementById('stageMetric1Label');
+  var stageMetric1Val = document.getElementById('stageMetric1Val');
+  var stageMetric2Label = document.getElementById('stageMetric2Label');
+  var stageMetric2Val = document.getElementById('stageMetric2Val');
+  var stageWaCta = document.getElementById('stageWaCta');
+  var stageWaLabel = document.getElementById('stageWaLabel');
+  var stageAnchorBtn = document.getElementById('stageAnchorBtn');
+  var stageAnchorLabel = document.getElementById('stageAnchorLabel');
+  var stageModelChips = document.getElementById('stageModelChips');
+  var stageModelsNote = document.getElementById('stageModelsNote');
+  var stagePrev = document.getElementById('stagePrev');
+  var stageNext = document.getElementById('stageNext');
+
+  function bindModelChips() {
+    if (!stageModelChips) return;
+    Array.prototype.slice.call(stageModelChips.querySelectorAll('.pm-model-chip')).forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var model = chip.textContent.trim();
+        var msg = 'Olá! Vim pela página de Veículos da Prime Motorsport e gostaria de consultar o Remap disponível para: ' + model + '.';
+        window.open('https://wa.me/5519996991562?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+      });
+    });
+  }
+
+  function renderShowroom(idx, animate) {
+    currentIdx = (idx + showroomData.length) % showroomData.length;
+    var item = showroomData[currentIdx];
+
+    photos.forEach(function (p, i) { p.classList.toggle('is-active', i === currentIdx); });
+    dockCards.forEach(function (card, i) {
+      var active = i === currentIdx;
+      card.classList.toggle('is-active', active);
+      card.setAttribute('aria-selected', String(active));
+    });
+
+    function applyContent() {
+      if (stageTagText) stageTagText.textContent = item.tag;
+      if (stageCounter) stageCounter.textContent = item.counter;
+      if (stageTitle) stageTitle.textContent = item.title;
+      if (stageDesc) stageDesc.textContent = item.desc;
+      if (stageMetric1Label) stageMetric1Label.textContent = item.m1Label;
+      if (stageMetric1Val) stageMetric1Val.textContent = item.m1Val;
+      if (stageMetric2Label) stageMetric2Label.textContent = item.m2Label;
+      if (stageMetric2Val) stageMetric2Val.textContent = item.m2Val;
+      if (stageWaLabel) stageWaLabel.textContent = item.waLabel;
+      if (stageWaCta) stageWaCta.setAttribute('href', 'https://wa.me/5519996991562?text=' + encodeURIComponent(item.waMsg));
+      if (stageAnchorBtn) stageAnchorBtn.setAttribute('href', item.anchorHref);
+      if (stageAnchorLabel) stageAnchorLabel.textContent = item.anchorLabel;
+      if (stageModelsNote) stageModelsNote.textContent = item.note;
+      if (stageModelChips) {
+        stageModelChips.innerHTML = item.models.map(function (m) {
+          return '<button type="button" class="pm-model-chip">' + m + '</button>';
+        }).join('');
+        bindModelChips();
+      }
+    }
+
+    if (!animate || reduceMotion || !stageBody) {
+      applyContent();
+      return;
+    }
+
+    clearTimeout(swapTimer);
+    stageBody.classList.add('is-swapping');
+    swapTimer = setTimeout(function () {
+      applyContent();
+      stageBody.classList.remove('is-swapping');
+    }, 170);
+  }
+
+  dockCards.forEach(function (card, i) {
+    card.addEventListener('click', function () {
+      if (i !== currentIdx) renderShowroom(i, true);
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        var next = (i + 1) % dockCards.length;
+        renderShowroom(next, true);
+        dockCards[next].focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var prev = (i - 1 + dockCards.length) % dockCards.length;
+        renderShowroom(prev, true);
+        dockCards[prev].focus();
+      }
+    });
+  });
+
+  if (stagePrev) stagePrev.addEventListener('click', function () { renderShowroom(currentIdx - 1, true); });
+  if (stageNext) stageNext.addEventListener('click', function () { renderShowroom(currentIdx + 1, true); });
+  bindModelChips();
+
+  /* 4b. Dobra 03 — Interactive +50 Brands Directory */
+  var brandsCatalog = [
+    /* Picapes (10) */
+    { name: 'Toyota', cat: 'picapes', label: 'Picapes' },
+    { name: 'Ford', cat: 'picapes', label: 'Picapes' },
+    { name: 'Chevrolet', cat: 'picapes', label: 'Picapes' },
+    { name: 'Volkswagen', cat: 'picapes', label: 'Picapes' },
+    { name: 'RAM', cat: 'picapes', label: 'Picapes' },
+    { name: 'Mitsubishi', cat: 'picapes', label: 'Picapes' },
+    { name: 'Nissan', cat: 'picapes', label: 'Picapes' },
+    { name: 'Fiat', cat: 'picapes', label: 'Picapes' },
+    { name: 'Jeep', cat: 'picapes', label: 'Picapes' },
+    { name: 'JAC', cat: 'picapes', label: 'Picapes' },
+    /* Carros & SUVs (24) */
+    { name: 'BMW', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Audi', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Mercedes-Benz', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Porsche', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Land Rover', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Volvo', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Mini', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Honda', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Hyundai', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Kia', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Peugeot', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Citroën', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Renault', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Subaru', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Suzuki', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Jaguar', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Dodge', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Troller', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Caoa Chery', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Alfa Romeo', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Lexus', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Chrysler', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'SsangYong', cat: 'carros', label: 'Carros & SUVs' },
+    { name: 'Smart', cat: 'carros', label: 'Carros & SUVs' },
+    /* Linha Pesada (10) */
+    { name: 'Scania', cat: 'pesada', label: 'Linha Pesada' },
+    { name: 'Volvo Trucks', cat: 'pesada', label: 'Linha Pesada' },
+    { name: 'DAF', cat: 'pesada', label: 'Linha Pesada' },
+    { name: 'MB Trucks', cat: 'pesada', label: 'Linha Pesada' },
+    { name: 'VW Caminhões', cat: 'pesada', label: 'Linha Pesada' },
+    { name: 'Iveco', cat: 'pesada', label: 'Linha Pesada' },
+    { name: 'MAN', cat: 'pesada', label: 'Linha Pesada' },
+    { name: 'Ford Cargo', cat: 'pesada', label: 'Linha Pesada' },
+    { name: 'Agrale', cat: 'pesada', label: 'Linha Pesada' },
+    { name: 'Hyundai HD', cat: 'pesada', label: 'Linha Pesada' },
+    /* Linha Agrícola (8) */
+    { name: 'John Deere', cat: 'agricola', label: 'Agrícola' },
+    { name: 'Case IH', cat: 'agricola', label: 'Agrícola' },
+    { name: 'New Holland', cat: 'agricola', label: 'Agrícola' },
+    { name: 'Valtra', cat: 'agricola', label: 'Agrícola' },
+    { name: 'Massey Ferguson', cat: 'agricola', label: 'Agrícola' },
+    { name: 'Jacto', cat: 'agricola', label: 'Agrícola' },
+    { name: 'Stara', cat: 'agricola', label: 'Agrícola' },
+    { name: 'Fendt', cat: 'agricola', label: 'Agrícola' }
+  ];
+
+  var brandsGrid = document.getElementById('brandsGrid');
+  var brandTabs = Array.prototype.slice.call(document.querySelectorAll('#brandFilterTabs .pm-brand-tab'));
+  var brandSearch = document.getElementById('brandSearchInput');
+  var brandsEmpty = document.getElementById('brandsEmpty');
+  var brandsEmptyTerm = document.getElementById('brandsEmptyTerm');
+  var brandsEmptyCta = document.getElementById('brandsEmptyCta');
+  var activeBrandFilter = 'all';
+
+  if (brandsGrid) {
+    brandsGrid.innerHTML = brandsCatalog.map(function (b) {
+      var msg = 'Olá! Vi a montadora ' + b.name + ' (' + b.label + ') no site da Prime Motorsport e gostaria de consultar o Remap disponível para o meu veículo (Modelo / Ano / Motor): ';
+      var href = 'https://wa.me/5519996991562?text=' + encodeURIComponent(msg);
+      return (
+        '<a class="pm-brand-tile" href="' + href + '" target="_blank" rel="noopener noreferrer" data-cat="' + b.cat + '" data-name="' + b.name.toLowerCase() + '">' +
+          '<span class="pm-brand-tile__top">' +
+            '<span class="pm-brand-tile__cat">' + b.label + '</span>' +
+            '<svg class="pm-brand-tile__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>' +
+          '</span>' +
+          '<span class="pm-brand-tile__name">' + b.name + '</span>' +
+        '</a>'
+      );
+    }).join('');
+  }
+
+  var brandTiles = Array.prototype.slice.call(document.querySelectorAll('#brandsGrid .pm-brand-tile'));
+
+  function filterBrands() {
+    var rawTerm = brandSearch ? brandSearch.value.replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 60) : '';
+    var q = rawTerm.toLowerCase();
+    var visibleCount = 0;
+    brandTiles.forEach(function (tile) {
+      var matchCat = activeBrandFilter === 'all' || tile.getAttribute('data-cat') === activeBrandFilter;
+      var matchText = !q || (tile.getAttribute('data-name') || '').indexOf(q) !== -1;
+      var show = matchCat && matchText;
+      tile.classList.toggle('is-hidden', !show);
+      if (show) visibleCount++;
+    });
+    if (brandsEmpty) {
+      brandsEmpty.classList.toggle('is-visible', visibleCount === 0);
+      if (visibleCount === 0 && brandsEmptyTerm) {
+        brandsEmptyTerm.textContent = rawTerm ? '"' + rawTerm + '"' : 'essa marca';
+      }
+      if (visibleCount === 0 && brandsEmptyCta && rawTerm) {
+        var msg = 'Olá! Procurei pela marca ' + rawTerm + ' no site da Prime Motorsport e gostaria de verificar o Remap para o meu veículo: ';
+        brandsEmptyCta.setAttribute('href', 'https://wa.me/5519996991562?text=' + encodeURIComponent(msg));
+      }
+    }
+  }
+
+  brandTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      activeBrandFilter = tab.getAttribute('data-filter') || 'all';
+      brandTabs.forEach(function (t) {
+        var active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      filterBrands();
+    });
+  });
+
+  if (brandSearch) {
+    brandSearch.addEventListener('input', filterBrands);
+  }
+
+  /* 5. Universal Bidirectional Scroll Fade & Blur Engine
+        Auto-applies to ALL current and future <section> elements, .pm-scroll-unit blocks, and <footer>. */
+  if (!reduceMotion) {
+    var scrollSections = Array.prototype.slice.call(
+      document.querySelectorAll('main > section:not(.pm-scroll-split), .pm-scroll-unit, footer.pm-footer')
+    );
+
+    function clamp01(v) {
+      return v < 0 ? 0 : (v > 1 ? 1 : v);
+    }
+
+    function calcSectionTarget(st, vh, atBottom) {
+      var rect = st.sec.getBoundingClientRect();
+      var enterZone = Math.min(vh * 0.44, Math.max(150, rect.height * 0.55));
+      var exitZone = Math.min(vh * 0.44, Math.max(150, rect.height * 0.55));
+
+      var enterRatio = st.isHero ? 1 : clamp01((vh - rect.top) / enterZone);
+      if (atBottom && rect.bottom > 40 && rect.top < vh * 0.96) enterRatio = 1;
+
+      var exitRatio = st.isHero
+        ? clamp01((rect.bottom - vh * 0.08) / (vh * 0.48))
+        : clamp01(rect.bottom / exitZone);
+
+      return {
+        vis: Math.min(enterRatio, exitRatio),
+        dir: exitRatio < enterRatio ? -1 : 1
+      };
+    }
+
+    var secStates = scrollSections.map(function (sec, idx) {
+      var isUnit = sec.classList.contains('pm-scroll-unit');
+      var target = isUnit ? sec : (sec.querySelector(':scope > .pm-container') || sec);
+      var st = { sec: sec, target: target, isHero: idx === 0, vis: idx === 0 ? 1 : 0, dir: 1 };
+      var vh = window.innerHeight || 800;
+      var init = calcSectionTarget(st, vh, false);
+      st.vis = init.vis;
+      st.dir = init.dir;
+      return st;
+    });
+
+    function updateScrollCinematics() {
+      var vh = window.innerHeight || 800;
+      var maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+      var atBottom = maxScroll > 0 && window.scrollY >= maxScroll - 6;
+
+      secStates.forEach(function (st) {
+        var next = calcSectionTarget(st, vh, atBottom);
+        st.vis += (next.vis - st.vis) * 0.18;
+        if (Math.abs(next.vis - st.vis) < 0.002) st.vis = next.vis;
+        if (next.vis < 0.995) st.dir = next.dir;
+
+        var v = clamp01(st.vis);
+        var eased = v * v * (3 - 2 * v);
+
+        if (eased >= 0.996) {
+          st.target.style.opacity = '1';
+          st.target.style.filter = 'none';
+          st.target.style.transform = 'none';
+          st.target.style.willChange = 'auto';
+        } else {
+          var opacity = 0.04 + 0.96 * eased;
+          var blurPx = (1 - eased) * 12;
+          var shiftY = st.dir * (1 - eased) * 28;
+          var scale = 0.972 + 0.028 * eased;
+          st.target.style.willChange = 'opacity, filter, transform';
+          st.target.style.opacity = opacity.toFixed(3);
+          st.target.style.filter = 'blur(' + blurPx.toFixed(2) + 'px)';
+          st.target.style.transform = 'translate3d(0, ' + shiftY.toFixed(1) + 'px, 0) scale(' + scale.toFixed(4) + ')';
+        }
+      });
+
+      requestAnimationFrame(updateScrollCinematics);
+    }
+
+    requestAnimationFrame(updateScrollCinematics);
+  }
+})();
+</script>
+</body>
+</html>
