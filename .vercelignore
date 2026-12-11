@@ -1,0 +1,14 @@
+# Ignorar arquivos do macOS e do editor no deploy da Vercel
+._*
+**/.DS_Store
+**/._*
+**/*.code-workspace
+
+# Ignorar arquivos internos e pastas que não são do site em produção
+home_prime/.htaccess
+home_prime/.gitignore
+home_prime/Templates
+home_prime/SEM USO
+bravusperformance.com
+sfichips.com.br_2023
+strikebrasil.com
